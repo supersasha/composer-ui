@@ -1,0 +1,9 @@
+.instance {
+  display: block;
+  width: 6em;
+  height: 2em;
+  position: absolute;
+  border: 1px solid black;
+  cursor: pointer;
+  user-select: none;
+}

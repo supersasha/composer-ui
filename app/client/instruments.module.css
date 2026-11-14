@@ -1,0 +1,22 @@
+.instruments {
+  padding: 0;
+  margin: 0;
+}
+
+.instrument {
+  display: block;
+  list-style-type: none;
+  margin: 0;
+  padding: 0.2em 0.5em;
+  border-radius: 0.2em;
+  background-color: #46a;
+  color: #fff;
+  cursor: pointer;
+  margin: 0 0.5em;
+  overflow: hidden;
+  user-select: none;
+}
+
+.instrument + .instrument {
+  margin-top: 0.1em;
+}
