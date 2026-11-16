@@ -10,9 +10,12 @@
   },
   "dependencies": {
     "@dnd-kit/react": "^0.5.3",
+    "mutative": "^2.0.2",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "zustand": "^5.1.0",
+    "zustand-mutative": "^2.0.0"
   },
   "devDependencies": {
     "@types/node": "^20",
