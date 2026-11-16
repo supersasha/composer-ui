@@ -5,28 +5,31 @@ import { Instruments } from './instruments';
 import { Scheme } from './scheme';
 import { DragDropProvider } from '@dnd-kit/react';
 import { useState } from 'react';
+import { InstanceState } from './instance';
 
 export function SynthBuilder() {
-  const [dropped, setDropped] = useState<[string, number, number][]>([]);
+  const [dropped, setDropped] = useState<InstanceState[]>([]);
   return (
     <DragDropProvider
       onDragEnd={(event) => {
-        console.log('Dropped', event);
         if (event.canceled) {
           return;
         }
         const { target, source, position } = event.operation;
 
         const targetElem = target?.element;
+        const sourceElem = source?.element;
 
-        if (targetElem && position.current) {
-          const rect = targetElem.getBoundingClientRect();
+        if (targetElem && sourceElem && position.current) {
+          const targetRect = targetElem.getBoundingClientRect();
+          const sourceRect = sourceElem.getBoundingClientRect();
 
           // Координаты курсора относительно левого верхнего угла droppable
-          const relativeX = position.current.x - rect.left;
-          const relativeY = position.current.y - rect.top;
-          if (target?.id === 'scheme') {
-            setDropped([...dropped, [source?.id as string, relativeX, relativeY]]);
+          const relativeX = sourceRect.left - targetRect.left;
+          const relativeY = sourceRect.top - targetRect.top;
+          if (target.id === 'scheme') {
+            const newDropped = calcNewDropped(dropped, source.id as string, relativeX, relativeY);
+            setDropped(newDropped);
           }
         }
       }}
@@ -42,4 +45,24 @@ export function SynthBuilder() {
       </div>
     </DragDropProvider>
   );
+}
+
+function calcNewDropped(oldDroppedList: InstanceState[], srcId: string, x: number, y: number): InstanceState[] {
+  const idx = oldDroppedList.findIndex(({ id }) => id === srcId);
+  if (idx === -1) {
+    const newItem = {
+      instr: srcId,
+      id: instanceId(srcId, oldDroppedList),
+      x, y,
+    };
+    return [...oldDroppedList, newItem];
+  }
+  const newItem = { ...oldDroppedList[idx], x, y };
+  return [...oldDroppedList.filter(({ id }) => id !== srcId), newItem];
+}
+
+function instanceId(srcId: string, oldDroppedList: InstanceState[]): string {
+  const cnt = oldDroppedList.reduce((acc, el) =>
+    el.instr === srcId ? acc + 1 : acc, 0);
+  return `${srcId}-inst-${cnt+1}`;
 }

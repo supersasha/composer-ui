@@ -1,9 +1,24 @@
 .instance {
   display: block;
   width: 6em;
-  height: 2em;
   position: absolute;
-  border: 1px solid black;
   cursor: pointer;
   user-select: none;
+  text-align: center;
+  background-color: goldenrod;
+  color: beige;
 }
+
+.ring {
+  width: 0.6em;
+  height: 0.6em;
+  border: 2px solid beige;
+  border-radius: 0.3em;
+  margin: 0.2em auto;
+  background-color: black;
+}
+
+.ring:hover {
+  border-color: royalblue;
+}
+
