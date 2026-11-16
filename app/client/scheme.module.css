@@ -1,6 +1,13 @@
 .scheme {
+  background-color: #eee;
+  height: 100vh;
+  position: relative;
+}
+
+.instance-layer {
+  inset: 0;
   width: 100%;
   height: 100%;
   background-color: #adf;
-  position: relative;
+  position: absolute;
 }

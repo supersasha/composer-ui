@@ -1,41 +1,89 @@
 import { create } from 'zustand';
-import { InstanceState } from './instance';
 import { mutative } from 'zustand-mutative';
 
+export type Point = {
+  x: number;
+  y: number;
+};
+
+export type InstancePort = {
+  coords?: Point;
+}
+
+export type InstancePorts = {
+  in: InstancePort;
+  out: InstancePort;
+}
+
+export type InstanceState = {
+  instr: string;
+  id: string;
+  name: string;
+  x: number;
+  y: number;
+  ports: InstancePorts;
+};
+
 export interface State {
-  instances: InstanceState[];
+  instances: Record<string, InstanceState>;
+  instrCnt: Record<string, number>;
+  schemeCoords?: Point;
 }
 
 export interface Actions {
   dropInstance(srcId: string, x: number, y: number): void;
+  setPortCoords(instanceId: string, what: keyof InstancePorts, x: number, y: number): void;
+  setSchemeCoords(x: number, y: number): void;
 }
 
 export const useComposerStore = create<State & Actions>()(
   mutative(
     (set) => ({
-      instances: [],
+      instances: {},
+      instrCnt: {},
 
       dropInstance: (srcId, x, y) =>
         set((state) => {
-          const idx = state.instances.findIndex(({ id }) => id === srcId);
-          if (idx === -1) {
+          const inst = state.instances[srcId];
+          if (!inst) {
+            const newCnt = (state.instrCnt[srcId] || 0) + 1;
+            state.instrCnt[srcId] = newCnt;
+            const id = `${srcId}-inst-${newCnt}`;
+            const name = `${srcId}${newCnt}`;
             const newItem = {
               instr: srcId,
-              id: instanceId(srcId, state.instances),
+              id,
+              name,
               x, y,
+              ports: {
+                in: {},
+                out: {},
+              },
             };
-            state.instances.push(newItem);
+            state.instances[id] = newItem;
           } else {
-            state.instances[idx].x = x;
-            state.instances[idx].y = y;
+            inst.x = x;
+            inst.y = y;
           }
+        }),
+
+      setPortCoords: (instanceId, what, x, y) =>
+        set((state) => {
+          const inst = state.instances[instanceId];
+          if (!inst) {
+            return;
+          }
+          inst.ports[what].coords = {
+            x: x - state.schemeCoords!.x,
+            y: y - state.schemeCoords!.y
+          };
+        }),
+
+      setSchemeCoords: (x, y) =>
+        set((state) => {
+          state.schemeCoords = { x, y };
         }),
     })
   )
 );
 
-function instanceId(srcId: string, oldDroppedList: InstanceState[]): string {
-  const cnt = oldDroppedList.reduce((acc, el) =>
-    el.instr === srcId ? acc + 1 : acc, 0);
-  return `${srcId}-inst-${cnt+1}`;
-}
