@@ -4,11 +4,14 @@ import styles from './synth-builder.module.css';
 import { Instruments } from './instruments';
 import { Scheme } from './scheme';
 import { DragDropProvider } from '@dnd-kit/react';
-import { useState } from 'react';
-import { InstanceState } from './instance';
+//import { useState } from 'react';
+//import { InstanceState } from './instance';
+import { useComposerStore } from './state';
 
 export function SynthBuilder() {
-  const [dropped, setDropped] = useState<InstanceState[]>([]);
+  //const [dropped, setDropped] = useState<InstanceState[]>([]);
+  const dropped = useComposerStore((state) => state.instances);
+  const dropInstance = useComposerStore((state) => state.dropInstance);
   return (
     <DragDropProvider
       onDragEnd={(event) => {
@@ -28,8 +31,9 @@ export function SynthBuilder() {
           const relativeX = sourceRect.left - targetRect.left;
           const relativeY = sourceRect.top - targetRect.top;
           if (target.id === 'scheme') {
-            const newDropped = calcNewDropped(dropped, source.id as string, relativeX, relativeY);
-            setDropped(newDropped);
+            dropInstance(source.id as string, relativeX, relativeY);
+            //const newDropped = calcNewDropped(dropped, source.id as string, relativeX, relativeY);
+            //setDropped(newDropped);
           }
         }
       }}
@@ -47,6 +51,7 @@ export function SynthBuilder() {
   );
 }
 
+/*
 function calcNewDropped(oldDroppedList: InstanceState[], srcId: string, x: number, y: number): InstanceState[] {
   const idx = oldDroppedList.findIndex(({ id }) => id === srcId);
   if (idx === -1) {
@@ -66,3 +71,4 @@ function instanceId(srcId: string, oldDroppedList: InstanceState[]): string {
     el.instr === srcId ? acc + 1 : acc, 0);
   return `${srcId}-inst-${cnt+1}`;
 }
+*/
