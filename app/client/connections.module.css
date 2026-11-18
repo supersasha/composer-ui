@@ -6,3 +6,9 @@
   inset: 0;
   pointer-events: none;
 }
+
+.connectionLine {
+  stroke-width: 4px;
+  stroke: rgba(17, 85, 136, 0.5); /*#158;*/
+  stroke-linecap: round;
+}

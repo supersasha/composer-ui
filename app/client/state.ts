@@ -24,16 +24,35 @@ export type InstanceState = {
   ports: InstancePorts;
 };
 
+export type StartedConnection = {
+  instanceId: string;
+  pointer?: Point;
+}
+
+export type Connection = {
+  // instance IDs
+  from: string;
+  to: string;
+};
+
 export interface State {
   instances: Record<string, InstanceState>;
   instrCnt: Record<string, number>;
+  connections: Connection[];
   schemeCoords?: Point;
+  startedConnection?: StartedConnection;
 }
 
 export interface Actions {
   dropInstance(srcId: string, x: number, y: number): void;
   setPortCoords(instanceId: string, what: keyof InstancePorts, x: number, y: number): void;
   setSchemeCoords(x: number, y: number): void;
+  startConnection(instanceId: string): void;
+  endConnection(instanceId: string): void;
+  cancelConnection(): void;
+  removeConnection(instanceId: string): void;
+  setPointerCoords(x: number, y: number): void;
+  removeInstance(instanceId: string): void;
 }
 
 export const useComposerStore = create<State & Actions>()(
@@ -41,6 +60,9 @@ export const useComposerStore = create<State & Actions>()(
     (set) => ({
       instances: {},
       instrCnt: {},
+      connections: [],
+      schemeCoords: undefined,
+      startedConnection: undefined,
 
       dropInstance: (srcId, x, y) =>
         set((state) => {
@@ -70,20 +92,71 @@ export const useComposerStore = create<State & Actions>()(
       setPortCoords: (instanceId, what, x, y) =>
         set((state) => {
           const inst = state.instances[instanceId];
-          if (!inst) {
+          if (!inst || !state.schemeCoords) {
             return;
           }
+          console.log('Setting port coords to:', {what, x, y});
           inst.ports[what].coords = {
-            x: x - state.schemeCoords!.x,
-            y: y - state.schemeCoords!.y
+            x: x - state.schemeCoords.x,
+            y: y - state.schemeCoords.y
           };
         }),
 
       setSchemeCoords: (x, y) =>
         set((state) => {
+          console.log('Setting scheme coords to', {x, y});
           state.schemeCoords = { x, y };
         }),
+
+      startConnection: (instanceId) =>
+        set((state) => {
+          state.startedConnection = { instanceId };
+        }),
+
+      endConnection: (instanceId) =>
+        set((state) => {
+          const from = state.startedConnection?.instanceId;
+          state.startedConnection = undefined;
+          const to = instanceId;
+          if (!from) {
+            return;
+          }
+          const found = state.connections.find((c) => c.from === from && c.to === to);
+          if (found) {
+            return;
+          }
+          state.connections.push({ from, to });
+        }),
+
+      setPointerCoords: (x, y) =>
+        set((state) => {
+          if (state.startedConnection) {
+            state.startedConnection.pointer = { x, y };
+          }
+        }),
+
+      cancelConnection: () =>
+        set((state) => {
+          if (state.startedConnection) {
+            state.startedConnection = undefined;
+          }
+        }),
+      removeConnection: (instanceId) =>
+        set((state) => {
+          state.connections = state.connections.filter((c) => c.to !== instanceId);
+        }),
+
+      removeInstance: (instanceId) =>
+        set((state) => {
+          state.connections = state.connections.filter(
+            (c) => c.to !== instanceId && c.from !== instanceId
+          );
+          delete state.instances[instanceId];
+        }),
     })
-  )
+  ),
 );
 
+if (typeof window !== 'undefined') {
+  (window as any).composerStore = useComposerStore;
+}

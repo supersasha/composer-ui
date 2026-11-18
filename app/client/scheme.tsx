@@ -5,11 +5,13 @@ import styles from './scheme.module.css';
 import { Instance } from './instance';
 import { InstanceState, useComposerStore } from './state';
 import { ConnectionsLayer } from './connections';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, PointerEvent } from 'react';
 
 export function Scheme({ id, dropped }: { id: string, dropped: Record<string, InstanceState> }) {
   const ref = useRef<HTMLDivElement>(null);
   const setSchemeCoords = useComposerStore((state) => state.setSchemeCoords);
+  const setPointerCoords = useComposerStore((state) => state.setPointerCoords);
+  const connectionStarted = useComposerStore((state) => !!state.startedConnection);
 
   useEffect(() => {
     if (ref.current) {
@@ -18,8 +20,15 @@ export function Scheme({ id, dropped }: { id: string, dropped: Record<string, In
     }
   }, []);
 
+  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
+    if (ref.current && connectionStarted) {
+      const rect = ref.current.getBoundingClientRect();
+      setPointerCoords(event.clientX - rect.x, event.clientY - rect.y);
+    }
+  }
+
   return (
-    <div className={styles.scheme} ref={ref}>
+    <div className={styles.scheme} ref={ref} onPointerMove={handlePointerMove}>
       <InstanceLayer id={id}>
         {Object.values(dropped).map((props) => {
           return <Instance {...props} key={props.id}/>;
@@ -32,8 +41,9 @@ export function Scheme({ id, dropped }: { id: string, dropped: Record<string, In
 
 function InstanceLayer({ id, children }: { id: string; children?: React.ReactNode }) {
   const { ref } = useDroppable({ id });
+  const cancelConnection = useComposerStore((state) => state.cancelConnection);
   return (
-    <div className={styles['instance-layer']} ref={ref}>
+    <div className={styles['instance-layer']} ref={ref} onClick={cancelConnection}>
       {children}
     </div>
   );
