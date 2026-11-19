@@ -1,0 +1,83 @@
+import { useState } from 'react';
+import styles from './knob.module.css';
+
+export type KnobProps = {
+  min?: number;
+  max?: number;
+  init?: number;
+  caption?: string;
+};
+
+type PointerDownState = {
+  val0: number;
+  y0: number;
+}
+
+export function Knob(props: KnobProps) {
+  const { min = 4, max = 108, init = 10, caption = 'Unknown' } = props;
+  const ro = 99;
+  const ri = 70;
+  const pi = Math.PI;
+  const [val, setVal] = useState(init);
+  const [ptr, setPtr] = useState<PointerDownState | null>(null);
+  const rval = (val - min) / (max - min);
+  const angle = (1-rval)*(5/4*pi) + (rval)*(-1/4*pi);
+
+  return (
+    <svg className={styles.knob} viewBox="-100 -150 200 250"
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        setPtr({ val0: rval, y0: e.clientY });
+      }}
+
+      onPointerUp={(e) => {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+        setPtr(null);
+      }}
+
+      onPointerMove={(e) => {
+        if (!ptr) {
+          return;
+        }
+        const scale = 0.01;
+        let newRVal = ptr.val0 + (ptr.y0 - e.clientY) * scale;
+        if (newRVal < 0) {
+          newRVal = 0;
+        }
+        if (newRVal > 1) {
+          newRVal = 1;
+        }
+        setVal(min + newRVal * (max - min));
+      }}
+    >
+      <g transform="scale(1, -1)">
+        <path
+          d={`M ${ro*Math.cos(5/4*pi)}, ${ro*Math.sin(5/4*pi)}
+              A ${ro} ${ro} ${0} 1 0 ${ro*Math.cos(-1/4*pi)}, ${ro*Math.sin(-1/4*pi)}
+           `}
+        />
+        <path
+          d={`M ${ro*Math.cos(5/4*pi)}, ${ro*Math.sin(5/4*pi)}
+              L ${ri*Math.cos(5/4*pi)}, ${ri*Math.sin(5/4*pi)}
+            `}
+        />
+        <path
+          d={`M ${ro*Math.cos(-1/4*pi)}, ${ro*Math.sin(-1/4*pi)}
+              L ${ri*Math.cos(-1/4*pi)}, ${ri*Math.sin(-1/4*pi)}
+            `}
+        />
+        <path
+          d={`M ${ro*0.9*Math.cos(angle)}, ${ro*0.9*Math.sin(angle)}
+              L ${ri*Math.cos(angle)}, ${ri*Math.sin(angle)}
+            `}
+          strokeWidth={8}
+        />
+        <circle cx={0} cy={0} r={ri} strokeWidth={8}/>
+      </g>
+      <text x="0" y="0">{val.toPrecision(3)}</text>
+      <text x="0" y="-125">{caption}</text>
+    </svg>
+  );
+}

@@ -5,6 +5,7 @@ import { Instruments } from './instruments';
 import { Scheme } from './scheme';
 import { DragDropProvider } from '@dnd-kit/react';
 import { useComposerStore } from './state';
+import { Knob } from './knob';
 
 export function SynthBuilder() {
   const dropped = useComposerStore((state) => state.instances);
@@ -38,7 +39,9 @@ export function SynthBuilder() {
           <Instruments />
         </aside>
         <Scheme id="scheme" dropped={dropped}/>
-        <aside className={styles.right}>3</aside>
+        <aside className={styles.right}>
+          <Knob/>
+        </aside>
       </div>
     </DragDropProvider>
   );

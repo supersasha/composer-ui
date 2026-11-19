@@ -1,0 +1,20 @@
+.knob {
+  display: block;
+  width: 4em;
+  height: 5em;
+  stroke: black;
+  stroke-width: 2;
+  fill-opacity: 0;
+}
+
+.knob text {
+  text-anchor: middle;
+  dominant-baseline: central;
+  font: 40px sans-serif;
+  fill-opacity: 1;
+  user-select: none;
+}
+
+.knob text {
+  font: 30px sans-serif;
+}
