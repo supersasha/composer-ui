@@ -1,7 +1,8 @@
 .scheme {
   background-color: #eee;
-  height: 100vh;
   position: relative;
+  width: 100%;
+  height: 100%;
 }
 
 .instance-layer {

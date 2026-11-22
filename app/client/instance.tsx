@@ -2,17 +2,20 @@ import { useDraggable } from '@dnd-kit/react';
 import styles from './instance.module.css';
 import { InstanceState, useComposerStore } from './state';
 import { useEffect, useRef } from 'react';
+import { PortIn } from './port-in';
+import { PortOut } from './port-out';
+import { INSTRUMENTS } from './instrument-db';
 
 export function Instance({ id, name, x, y }: InstanceState) {
   const { ref } = useDraggable({ id });
   const inPortRef = useRef<HTMLDivElement>(null);
   const outPortRef = useRef<HTMLDivElement>(null);
   const setPortCoords = useComposerStore((state) => state.setPortCoords);
-  const startConnection = useComposerStore((state) => state.startConnection);
-  const endConnection = useComposerStore((state) => state.endConnection);
-  const removeConnection = useComposerStore((state) => state.removeConnection);
   const removeInstance = useComposerStore((state) => state.removeInstance);
-  const connectionInstanceId = useComposerStore((state) => state.startedConnection?.instanceId);
+  const instrName = useComposerStore((state) => state.instances[id].instr);
+  const instr = INSTRUMENTS[instrName];
+  const hasAudioInputs = instr.inputs.L && instr.inputs.R;
+  const hasAudioOutputs = instr.outputs.L && instr.outputs.R;
 
   // На случай, если schemeCoords вычисляются позже (почему? ХЗ)
   const schemeCoords = useComposerStore((state) => state.schemeCoords);
@@ -37,33 +40,11 @@ export function Instance({ id, name, x, y }: InstanceState) {
         </svg>
       </div>
       <div className={styles.ports}>
-        <div
-          className={`${styles.ring} ${styles.input}`}
-          ref={inPortRef}
-          onClick={(event) => {
-            event.stopPropagation();
-            if (!connectionInstanceId) {
-              removeConnection(id);
-            } else if (connectionInstanceId !== id) {
-              endConnection(id);
-            }
-          }}
-        >
-        </div>
+        {hasAudioInputs && <PortIn ref={inPortRef} instanceId={id}/>}
       </div>
       <div className={styles.title}>{name}</div>
       <div className={styles.ports}>
-        <div
-          className={`${styles.ring} ${styles.output}`}
-          ref={outPortRef}
-          onClick={(event) => {
-            event.stopPropagation();
-            if (!connectionInstanceId) {
-              startConnection(id);
-            }
-          }}
-        >
-        </div>
+        {hasAudioOutputs && <PortOut ref={outPortRef} instanceId={id}/>}
       </div>
     </div>
   );

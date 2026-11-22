@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/InstrumentsDb",
+  "definitions": {
+    "InstrumentsDb": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/InstrumentDeclaration"
+      },
+      "properties": {
+        "$schema": {
+          "type": "string"
+        }
+      }
+    },
+    "InstrumentDeclaration": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/Input"
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/Output"
+          }
+        },
+        "presets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        },
+        "alwaysOn": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "inputs",
+        "outputs"
+      ],
+      "additionalProperties": false
+    },
+    "Input": {
+      "type": "object",
+      "properties": {
+        "rate": {
+          "$ref": "#/definitions/Rate"
+        },
+        "init": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "rate",
+        "init"
+      ],
+      "additionalProperties": false
+    },
+    "Rate": {
+      "type": "string",
+      "enum": [
+        "i",
+        "k",
+        "a"
+      ]
+    },
+    "Output": {
+      "type": "object",
+      "properties": {
+        "rate": {
+          "$ref": "#/definitions/Rate"
+        }
+      },
+      "required": [
+        "rate"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

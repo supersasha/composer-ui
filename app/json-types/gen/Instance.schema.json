@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/Instance",
+  "definitions": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "instr": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "overrides": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "preset": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "instr",
+        "name",
+        "overrides"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

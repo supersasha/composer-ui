@@ -1,7 +1,32 @@
 .container {
   display: grid;
-  grid-template-columns: auto 3fr 1fr;
-  grid-template-rows: 1fr;
+  grid-template-columns: [left-start] auto
+                        [left-end main-start] 3fr
+                        [main-end right-start] 1fr
+                        [right-end];
+  grid-template-rows: auto 1fr;
+  height: 100vh;
 }
 
+.header {
+  grid-row: 1 / 2;
+  grid-column: left / span 3;
+  padding: 0.5em 0.5em;
+  background-color: lightgray;
+}
+
+.left {
+  grid-row: 2 / 3;
+  grid-column: left;
+}
+
+.right {
+  grid-row: 2 / 3;
+  grid-column: right;
+}
+
+.main {
+  grid-row: 2 / 3;
+  grid-column: main;
+}
 

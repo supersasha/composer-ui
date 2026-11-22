@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/Orchestra",
+  "definitions": {
+    "Orchestra": {
+      "type": "object",
+      "properties": {
+        "instances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Instance"
+          }
+        },
+        "audioLinks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AudioLink"
+          }
+        },
+        "midiInst": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "instances",
+        "audioLinks"
+      ],
+      "additionalProperties": false
+    },
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "instr": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "overrides": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "preset": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "instr",
+        "name",
+        "overrides"
+      ],
+      "additionalProperties": false
+    },
+    "AudioLink": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

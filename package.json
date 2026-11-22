@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "schema": "node scripts/generate-json-schemas.mjs"
   },
   "dependencies": {
     "@dnd-kit/react": "^0.5.3",
@@ -14,6 +15,7 @@
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "ws": "^8.23.0",
     "zustand": "^5.1.0",
     "zustand-mutative": "^2.0.0"
   },
@@ -21,9 +23,11 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/ws": "^8.18.2",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "ts-json-schema-generator": "^2.9.0",
     "typescript": "^5"
   }
 }

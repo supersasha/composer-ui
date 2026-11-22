@@ -41,6 +41,8 @@ export interface State {
   connections: Connection[];
   schemeCoords?: Point;
   startedConnection?: StartedConnection;
+
+  csoundStatus: string;
 }
 
 export interface Actions {
@@ -53,6 +55,8 @@ export interface Actions {
   removeConnection(instanceId: string): void;
   setPointerCoords(x: number, y: number): void;
   removeInstance(instanceId: string): void;
+
+  setCSoundStatus(status: string): void;
 }
 
 export const useComposerStore = create<State & Actions>()(
@@ -63,6 +67,7 @@ export const useComposerStore = create<State & Actions>()(
       connections: [],
       schemeCoords: undefined,
       startedConnection: undefined,
+      csoundStatus: 'unknown',
 
       dropInstance: (srcId, x, y) =>
         set((state) => {
@@ -152,6 +157,11 @@ export const useComposerStore = create<State & Actions>()(
             (c) => c.to !== instanceId && c.from !== instanceId
           );
           delete state.instances[instanceId];
+        }),
+
+      setCSoundStatus: (status) =>
+        set((state) => {
+          state.csoundStatus = status;
         }),
     })
   ),
