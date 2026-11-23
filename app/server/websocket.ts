@@ -96,7 +96,8 @@ export class WSServer {
 
     try {
       message = JSON.parse(raw.toString());
-    } catch {
+    } catch (error) {
+      console.error('Error at handleMessage (parsing JSON):', error);
       this.send(ws, {
         type: 'error',
         payload: { message: 'Invalid JSON' },
@@ -107,6 +108,7 @@ export class WSServer {
     try {
       await this.handleCommand(ws, message);
     } catch (error) {
+      console.error('Error at handleCommand:', error);
       this.send(ws, {
         type: 'error',
         payload: {
@@ -121,7 +123,7 @@ export class WSServer {
   private async handleCommand(ws: WebSocket, message: any) {
     switch (message.type) {
       case 'csound.start': {
-        await this.csound.start(message.payload.csd);
+        await this.csound.start(message.payload);
 
         this.send(ws, {
           type: 'csound.start.result',

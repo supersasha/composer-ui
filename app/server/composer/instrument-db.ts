@@ -1,7 +1,12 @@
 import { readFileSync } from 'node:fs';
-import { InstrumentDeclaration, InstrumentsDb } from '../json-types/instruments';
+import { join } from 'node:path';
+import { InstrumentDeclaration, InstrumentsDb } from '../../json-types/instruments';
 
-const json = readFileSync(`${__dirname}/instruments.json`, { encoding: 'utf8' });
+const path = join(process.cwd(), '/app/server/composer/instruments.json');
+const json = readFileSync(
+  path,
+  { encoding: 'utf8' }
+);
 const instrumentsDb: InstrumentsDb = JSON.parse(json);
 
 export function getInstr(name: string): InstrumentDeclaration {

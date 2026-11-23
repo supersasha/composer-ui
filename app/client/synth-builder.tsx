@@ -9,6 +9,7 @@ import { Knob } from './knob';
 import { WebSocketProvider } from './websocket-provider';
 import { CSoundStatus } from './csound-status';
 import { StartButton } from './start-button';
+import { MidiSelect } from './midi-select';
 
 export function SynthBuilder() {
   const dropped = useComposerStore((state) => state.instances);
@@ -41,6 +42,7 @@ export function SynthBuilder() {
         <div className={styles.container}>
           <header className={styles.header}>
             <StartButton/>
+            <MidiSelect id="MidiSelect"/>
           </header>
           <aside className={styles.left}>
             <Instruments />

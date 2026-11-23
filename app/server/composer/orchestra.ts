@@ -1,10 +1,11 @@
 import fs from 'fs';
+import { join } from 'path';
 import { getInstr } from './instrument-db';
 import { Links } from './links';
 import { Instance, InstanceOptions } from './instance';
 import { Composition } from './composition';
 import { record } from './sequencer';
-import { Orchestra as OrchestraSpec } from '../json-types/orchestra';
+import { Orchestra as OrchestraSpec } from '../../json-types/orchestra';
 
 export interface OrchestraOptions {
   beatsPerBar: number;
@@ -43,6 +44,12 @@ export class Orchestra {
     if (spec.midiInst) {
       orc.midi(spec.midiInst);
     }
+    const alwaysOn = new Set(
+      spec.instances
+        .filter(({ instr }) => getInstr(instr).alwaysOn)
+        .map(({ name }) => name)
+    );
+    orc.alwaysOn(...alwaysOn.values());
     return orc;
   }
 
@@ -220,7 +227,7 @@ ${this.generateNotes()}
   }
 
   private generateInstr(instr: string): string {
-    const filename = `${__dirname}/../csound/${instr}.csd`;
+    const filename = join(process.cwd(), `/app/csound/${instr}.csd`);
     const content = fs.readFileSync(filename, { encoding: 'utf8' });
     const m = content.match(/\<CsInstruments\>(.*)\<\/CsInstruments\>/s);
     if (!m) {
@@ -231,14 +238,14 @@ ${this.generateNotes()}
   }
 
   private generateEssentials(): string {
-    const filename = `${__dirname}/../csound/essentials.orc`;
+    const filename = join(process.cwd(), `/app/csound/essentials.orc`);
     let content = fs.readFileSync(filename, { encoding: 'utf8' });
     content = content.replace(/^#.*$/mg, '');
     return content;
   }
 
   private generateAux(): string {
-    const filename = `${__dirname}/../csound/aux.orc`;
+    const filename = join(process.cwd(), `/app/csound/aux.orc`);
     const content = fs.readFileSync(filename, { encoding: 'utf8' });
     return content;
   }

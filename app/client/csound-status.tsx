@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-import { wsClient } from "./ws-client";
 import { useComposerStore } from "./state";
 
 export function CSoundStatus() {

@@ -1,5 +1,5 @@
 {
-  "$schema": "../json-types/gen/InstrumentsDb.schema.json",
+  "$schema": "../../json-types/gen/InstrumentsDb.schema.json",
   "Kick": {
     "name": "Kick",
     "inputs": {
@@ -290,7 +290,8 @@
       "R": {
         "rate": "a"
       }
-    }
+    },
+    "alwaysOn": true
   },
   "Echo": {
     "name": "Echo",
@@ -319,7 +320,8 @@
       "R": {
         "rate": "a"
       }
-    }
+    },
+    "alwaysOn": true
   },
   "Compress": {
     "name": "Compress",
@@ -352,7 +354,8 @@
       "R": {
         "rate": "a"
       }
-    }
+    },
+    "alwaysOn": true
   },
   "Mix": {
     "name": "Mix",
@@ -373,7 +376,8 @@
       "R": {
         "rate": "a"
       }
-    }
+    },
+    "alwaysOn": true
   },
   "MasterOut": {
     "name": "MasterOut",
@@ -387,6 +391,7 @@
         "init": 0
       }
     },
-    "outputs": {}
+    "outputs": {},
+    "alwaysOn": true
   }
 }

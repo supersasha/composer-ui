@@ -9,10 +9,15 @@
 }
 
 .header {
+  display: flex;
   grid-row: 1 / 2;
   grid-column: left / span 3;
   padding: 0.5em 0.5em;
   background-color: lightgray;
+}
+
+.header > * + * {
+  margin-left: 1em;
 }
 
 .left {

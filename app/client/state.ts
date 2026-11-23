@@ -43,6 +43,7 @@ export interface State {
   startedConnection?: StartedConnection;
 
   csoundStatus: string;
+  midiInstance?: string;
 }
 
 export interface Actions {
@@ -57,6 +58,7 @@ export interface Actions {
   removeInstance(instanceId: string): void;
 
   setCSoundStatus(status: string): void;
+  setMidiInstance(name: string): void;
 }
 
 export const useComposerStore = create<State & Actions>()(
@@ -68,6 +70,7 @@ export const useComposerStore = create<State & Actions>()(
       schemeCoords: undefined,
       startedConnection: undefined,
       csoundStatus: 'unknown',
+      midiInstance: undefined,
 
       dropInstance: (srcId, x, y) =>
         set((state) => {
@@ -156,12 +159,20 @@ export const useComposerStore = create<State & Actions>()(
           state.connections = state.connections.filter(
             (c) => c.to !== instanceId && c.from !== instanceId
           );
+          if (state.midiInstance === instanceId) {
+            state.midiInstance = undefined;
+          }
           delete state.instances[instanceId];
         }),
 
       setCSoundStatus: (status) =>
         set((state) => {
           state.csoundStatus = status;
+        }),
+
+      setMidiInstance: (name) =>
+        set((state) => {
+          state.midiInstance = name;
         }),
     })
   ),

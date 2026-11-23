@@ -1,6 +1,10 @@
 import { ChildProcessWithoutNullStreams } from 'child_process';
 import { spawn, type ChildProcess } from 'node:child_process';
 import { EventEmitter } from 'node:events';
+import { Orchestra as OrchestraSpec } from '../json-types/orchestra';
+import { Orchestra } from './composer/orchestra';
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 export type CsoundStatus =
   | 'stopped'
@@ -26,7 +30,8 @@ export class CsoundManager extends EventEmitter {
     return this.status;
   }
 
-  async start(csd: string) {
+  async start(spec: OrchestraSpec) {
+    console.log('Start with spec:', spec);
     if (this.child) {
       throw new Error('Csound is already running');
     }
@@ -36,21 +41,31 @@ export class CsoundManager extends EventEmitter {
 
     this.setStatus('starting');
 
-    this.child = spawn('csound', ['-']);
+    const orc = Orchestra.from(spec);
+    const csd = orc.generate();
+
+    const path = join(process.cwd(), '/tmp.csd');
+    writeFileSync(path, csd);
+
+    this.child = spawn('csound', [path]);
+
     this.child.stdin.write(csd);
     this.child.stdin.end();
 
     this.closePromise = this.listenForClose();
 
     this.child.stdout.on('data', (data) => {
+      console.log('[CSOUND stdout]:', data.toString());
       this.emit('log', data.toString());
     });
 
     this.child.stderr.on('data', (data) => {
+      console.error('[CSOUND stderr]:', data.toString());
       this.emit('log', data.toString());
     });
 
     this.child.on('error', (error) => {
+      console.error('Error in csound:', error);
       this.hadError = true;
       this.setStatus('error');
       this.emit('processError', error);
@@ -159,6 +174,7 @@ export class CsoundManager extends EventEmitter {
         if (this.stopping || (!this.hadError && code === 0)) {
           this.setStatus('stopped');
         } else {
+          console.error('Error in csound: closed with code', code);
           this.setStatus('error');
         }
 
