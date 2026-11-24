@@ -4,6 +4,7 @@ import {
 } from 'ws';
 
 import { CsoundManager } from './csound-manager';
+import { getInstrumentsDb } from './composer/instrument-db';
 
 export class WSServer {
   private alive = new WeakSet<WebSocket>();
@@ -80,6 +81,11 @@ export class WSServer {
       payload: {
         status: this.csound.getStatus(),
       },
+    });
+
+    this.send(ws, {
+      type: 'instruments.db',
+      payload: getInstrumentsDb()
     });
 
     ws.on('message', async (raw) => {
@@ -206,180 +212,3 @@ export class WSServer {
   }
 }
 
-/*
-export function createWebSocketServer(
-  csound: CsoundManager,
-) {
-  const wss = new WebSocketServer({
-    port: 3001,
-    host: '127.0.0.1',
-    maxPayload: 64 * 1024,
-  });
-
-  function send(ws: WebSocket, message: unknown) {
-    if (ws.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify(message));
-    }
-  }
-
-  function broadcast(message: unknown) {
-    const data = JSON.stringify(message);
-
-    for (const client of wss.clients) {
-      if (client.readyState === WebSocket.OPEN) {
-        client.send(data);
-      }
-    }
-  }
-
-  // События Csound транслируются всем клиентам.
-
-  csound.on('status', (status) => {
-    broadcast({
-      type: 'csound.status',
-      payload: { status },
-    });
-  });
-
-  csound.on('log', (message) => {
-    broadcast({
-      type: 'csound.log',
-      payload: { message },
-    });
-  });
-
-  csound.on('exit', (info) => {
-    broadcast({
-      type: 'csound.exit',
-      payload: info,
-    });
-  });
-
-  csound.on('processError', (error) => {
-    broadcast({
-      type: 'csound.error',
-      payload: { message: error.message },
-    });
-  });
-
-  // Подключение клиентов.
-
-  const alive = new WeakSet<WebSocket>();
-
-  wss.on('connection', (ws) => {
-    alive.add(ws);
-
-    ws.on('pong', () => {
-      alive.add(ws);
-    });
-
-    // Сразу отправляем актуальное состояние.
-
-    send(ws, {
-      type: 'csound.state',
-      payload: {
-        status: csound.getStatus(),
-      },
-    });
-
-    ws.on('message', async (raw) => {
-      let message: any;
-
-      try {
-        message = JSON.parse(raw.toString());
-      } catch {
-        send(ws, {
-          type: 'error',
-          payload: { message: 'Invalid JSON' },
-        });
-        return;
-      }
-
-      try {
-        switch (message.type) {
-          case 'csound.start': {
-            const project = PROJECTS[message.payload?.projectId];
-
-            if (!project) {
-              throw new Error('Unknown project');
-            }
-
-            await csound.start(project);
-
-            send(ws, {
-              type: 'csound.start.result',
-              payload: { success: true },
-            });
-
-            break;
-          }
-
-          case 'csound.stop': {
-            await csound.stop();
-
-            send(ws, {
-              type: 'csound.stop.result',
-              payload: { success: true },
-            });
-
-            break;
-          }
-
-          case 'ping': {
-            send(ws, { type: 'pong' });
-            break;
-          }
-
-          default:
-            throw new Error('Unknown command');
-        }
-      } catch (error) {
-        send(ws, {
-          type: 'error',
-          payload: {
-            message: error instanceof Error
-              ? error.message
-              : 'Unknown error',
-          },
-        });
-      }
-    });
-
-    ws.on('error', (error) => {
-      console.error('WebSocket client error:', error);
-    });
-  });
-
-  // Серверный heartbeat.
-
-  const heartbeat = setInterval(() => {
-    for (const client of wss.clients) {
-      if (!alive.has(client)) {
-        client.terminate();
-        continue;
-      }
-
-      alive.delete(client);
-      client.ping();
-    }
-  }, 30000);
-
-  heartbeat.unref();
-
-  return {
-    wss,
-
-    async close() {
-      clearInterval(heartbeat);
-
-      for (const client of wss.clients) {
-        client.terminate();
-      }
-
-      await new Promise<void>((resolve) => {
-        wss.close(() => resolve());
-      });
-    },
-  };
-}
-*/

@@ -7,6 +7,7 @@ export function StartButton() {
   const instances = useComposerStore((state) => state.instances);
   const midiInstance = useComposerStore((state) => state.midiInstance);
   const connections = useComposerStore((state) => state.connections);
+  const overrides = useComposerStore((state) => state.overrides);
   let text = `...${status}...`;
   if (status === 'running') {
     text = 'Stop';
@@ -18,10 +19,10 @@ export function StartButton() {
     if (status === 'stopped') {
       const midiInst = midiInstance ? instances[midiInstance].name: undefined;
       const payload: Orchestra = {
-        instances: Object.values(instances).map(({ instr, name }) => ({
+        instances: Object.values(instances).map(({ instr, id, name }) => ({
           instr,
           name,
-          overrides: {}
+          overrides: overrides[id] ?? {},
         })),
         audioLinks: connections.map(({ from, to }) => ({
           from: instances[from].name,

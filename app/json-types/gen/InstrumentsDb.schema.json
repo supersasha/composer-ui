@@ -59,6 +59,12 @@
         },
         "init": {
           "type": "number"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
         }
       },
       "required": [

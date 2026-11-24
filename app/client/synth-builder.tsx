@@ -5,15 +5,16 @@ import { Instruments } from './instruments';
 import { Scheme } from './scheme';
 import { DragDropProvider } from '@dnd-kit/react';
 import { useComposerStore } from './state';
-import { Knob } from './knob';
 import { WebSocketProvider } from './websocket-provider';
 import { CSoundStatus } from './csound-status';
 import { StartButton } from './start-button';
 import { MidiSelect } from './midi-select';
+import { InstanceProperties } from './instance-props';
 
 export function SynthBuilder() {
   const dropped = useComposerStore((state) => state.instances);
   const dropInstance = useComposerStore((state) => state.dropInstance);
+  const selectedInstance = useComposerStore((state) => state.selectedInstance);
   return (
     <WebSocketProvider>
       <DragDropProvider
@@ -43,6 +44,7 @@ export function SynthBuilder() {
           <header className={styles.header}>
             <StartButton/>
             <MidiSelect id="MidiSelect"/>
+            <CSoundStatus/>
           </header>
           <aside className={styles.left}>
             <Instruments />
@@ -51,8 +53,7 @@ export function SynthBuilder() {
             <Scheme id="scheme" dropped={dropped}/>
           </main>
           <aside className={styles.right}>
-            <Knob/>
-            <CSoundStatus/>
+            {selectedInstance ? <InstanceProperties id={selectedInstance}/> : undefined}
           </aside>
         </div>
       </DragDropProvider>

@@ -13,7 +13,8 @@
   grid-row: 1 / 2;
   grid-column: left / span 3;
   padding: 0.5em 0.5em;
-  background-color: lightgray;
+  background-color: #8eba8c;
+  border-bottom: 4px solid #543;
 }
 
 .header > * + * {
@@ -23,11 +24,13 @@
 .left {
   grid-row: 2 / 3;
   grid-column: left;
+  background-color: #e5d0a8;
 }
 
 .right {
   grid-row: 2 / 3;
   grid-column: right;
+  background-color: #345;
 }
 
 .main {

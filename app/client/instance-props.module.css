@@ -1,0 +1,11 @@
+.knobsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0.5em;
+  justify-content: space-between;
+}
+
+li.knob {
+  list-style-type: none;
+}

@@ -4,7 +4,6 @@ import { InstanceState, useComposerStore } from './state';
 import { useEffect, useRef } from 'react';
 import { PortIn } from './port-in';
 import { PortOut } from './port-out';
-import { INSTRUMENTS } from './instrument-db';
 
 export function Instance({ id, name, x, y }: InstanceState) {
   const { ref } = useDraggable({ id });
@@ -12,8 +11,9 @@ export function Instance({ id, name, x, y }: InstanceState) {
   const outPortRef = useRef<HTMLDivElement>(null);
   const setPortCoords = useComposerStore((state) => state.setPortCoords);
   const removeInstance = useComposerStore((state) => state.removeInstance);
-  const instrName = useComposerStore((state) => state.instances[id].instr);
-  const instr = INSTRUMENTS[instrName];
+  const setSelectedInstance = useComposerStore((state) => state.setSelectedInstance);
+  const isSelected = useComposerStore((state) => state.selectedInstance === id);
+  const instr = useComposerStore((state) => state.instruments[state.instances[id].instr]);
   const hasAudioInputs = instr.inputs.L && instr.inputs.R;
   const hasAudioOutputs = instr.outputs.L && instr.outputs.R;
 
@@ -31,10 +31,28 @@ export function Instance({ id, name, x, y }: InstanceState) {
     }
   }, [x, y, schemeCoords]);
 
+  function handleClick(event: React.MouseEvent<HTMLDivElement>) {
+    event.stopPropagation();
+    setSelectedInstance(id);
+  }
+
+  const classes = [styles.instance];
+  if (isSelected) {
+    classes.push(styles.selected);
+  }
+
   return (
-    <div className={styles.instance} style={{ left: x, top: y }} ref={ref}>
+    <div
+      className={classes.join(' ')}
+      style={{ left: x, top: y }}
+      ref={ref}
+      onClick={handleClick}
+    >
       <div className={styles.close}>
-        <svg width="100%" height="100%" onClick={() => removeInstance(id)}>
+        <svg width="100%" height="100%" onClick={(event) => {
+          event.stopPropagation();
+          removeInstance(id);
+        }}>
           <line x1={2} y1={2} x2={10} y2={10}></line>
           <line x1={10} y1={2} x2={2} y2={10}></line>
         </svg>

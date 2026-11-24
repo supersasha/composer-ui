@@ -1,16 +1,20 @@
 'use client';
 
 import styles from './instruments.module.css';
-import { INSTRUMENTS } from './instrument-db';
 import { useDraggable } from '@dnd-kit/react';
+import { useComposerStore } from './state';
 
 export function Instruments() {
-  const instruments = Object.values(INSTRUMENTS).map(
-    (instr) => <Instrument name={instr.name} key={instr.name} />
+  const instruments = useComposerStore((state) => 
+    state.instruments
+  );
+  const instrNames = Object.values(instruments).map((instr) => instr.name);
+  const instrComps = instrNames.map(
+    (instr) => (<Instrument name={instr} key={instr}/>)
   );
   return (
     <ul className={styles.instruments}>
-      {instruments}
+      {instrComps}
     </ul>
   );
 }

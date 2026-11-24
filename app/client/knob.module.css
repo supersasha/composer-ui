@@ -2,7 +2,7 @@
   display: block;
   width: 4em;
   height: 5em;
-  stroke: black;
+  stroke: #def;
   stroke-width: 2;
   fill-opacity: 0;
 }
@@ -16,5 +16,12 @@
 }
 
 .knob text {
-  font: 30px sans-serif;
+  font: 36px sans-serif;
+  fill-opacity: 1;
+  fill: #def;
+  stroke: none;
+}
+
+.knob text.caption {
+  font: 24px sans-serif;
 }

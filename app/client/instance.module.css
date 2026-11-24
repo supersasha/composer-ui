@@ -9,6 +9,11 @@
   color: beige;
 }
 
+.instance.selected {
+  background-color: #eb2;
+  color: #555;
+}
+
 .ring {
   width: 0.6em;
   height: 0.6em;

@@ -15,8 +15,21 @@ export function Scheme({ id, dropped }: { id: string, dropped: Record<string, In
 
   useEffect(() => {
     if (ref.current) {
-      const rect = ref.current.getBoundingClientRect();
-      setSchemeCoords(rect.x, rect.y);
+      const observer = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.target !== ref.current) {
+            continue;
+          }
+          const rect = ref.current.getBoundingClientRect();
+          setSchemeCoords(rect.x, rect.y);
+        }
+      });
+
+      observer.observe(ref.current);
+
+      return () => {
+        observer.disconnect();
+      };
     }
   }, []);
 

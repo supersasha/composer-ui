@@ -2,10 +2,11 @@ import { useState } from 'react';
 import styles from './knob.module.css';
 
 export type KnobProps = {
+  val: number;
   min?: number;
   max?: number;
-  init?: number;
   caption?: string;
+  onChange?: (val: number) => void;
 };
 
 type PointerDownState = {
@@ -14,11 +15,10 @@ type PointerDownState = {
 }
 
 export function Knob(props: KnobProps) {
-  const { min = 4, max = 108, init = 10, caption = 'Unknown' } = props;
+  const { val, min = 0, max = 1, caption = 'Unknown', onChange } = props;
   const ro = 99;
   const ri = 70;
   const pi = Math.PI;
-  const [val, setVal] = useState(init);
   const [ptr, setPtr] = useState<PointerDownState | null>(null);
   const rval = (val - min) / (max - min);
   const angle = (1-rval)*(5/4*pi) + (rval)*(-1/4*pi);
@@ -38,7 +38,7 @@ export function Knob(props: KnobProps) {
       }}
 
       onPointerMove={(e) => {
-        if (!ptr) {
+        if (!ptr || !onChange) {
           return;
         }
         const scale = 0.01;
@@ -49,7 +49,8 @@ export function Knob(props: KnobProps) {
         if (newRVal > 1) {
           newRVal = 1;
         }
-        setVal(min + newRVal * (max - min));
+
+        onChange(min + newRVal * (max - min));
       }}
     >
       <g transform="scale(1, -1)">
@@ -77,7 +78,7 @@ export function Knob(props: KnobProps) {
         <circle cx={0} cy={0} r={ri} strokeWidth={8}/>
       </g>
       <text x="0" y="0">{val.toPrecision(3)}</text>
-      <text x="0" y="-125">{caption}</text>
+      <text x="0" y="-125" className={styles.caption}>{caption}</text>
     </svg>
   );
 }

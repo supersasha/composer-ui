@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { mutative } from 'zustand-mutative';
+import { InstrumentsDb } from '../json-types/instruments';
 
 export type Point = {
   x: number;
@@ -36,17 +37,21 @@ export type Connection = {
 };
 
 export interface State {
+  instruments: InstrumentsDb,
   instances: Record<string, InstanceState>;
   instrCnt: Record<string, number>;
   connections: Connection[];
   schemeCoords?: Point;
   startedConnection?: StartedConnection;
+  overrides: Record<string, Record<string, number>>;
 
   csoundStatus: string;
   midiInstance?: string;
+  selectedInstance?: string;
 }
 
 export interface Actions {
+  setInstruments(db: InstrumentsDb): void;
   dropInstance(srcId: string, x: number, y: number): void;
   setPortCoords(instanceId: string, what: keyof InstancePorts, x: number, y: number): void;
   setSchemeCoords(x: number, y: number): void;
@@ -59,18 +64,28 @@ export interface Actions {
 
   setCSoundStatus(status: string): void;
   setMidiInstance(name: string): void;
+  setOverride(instanceId: string, name: string, value: number): void;
+  setSelectedInstance(instanceId: string): void;
 }
 
 export const useComposerStore = create<State & Actions>()(
   mutative(
     (set) => ({
+      connections: [],
+      instruments: {},
       instances: {},
       instrCnt: {},
-      connections: [],
       schemeCoords: undefined,
       startedConnection: undefined,
+      overrides: {},
       csoundStatus: 'unknown',
       midiInstance: undefined,
+      selectedInstance: undefined,
+
+      setInstruments: (db) =>
+        set((state) => {
+          state.instruments = db
+        }),
 
       dropInstance: (srcId, x, y) =>
         set((state) => {
@@ -163,6 +178,9 @@ export const useComposerStore = create<State & Actions>()(
             state.midiInstance = undefined;
           }
           delete state.instances[instanceId];
+          if (state.selectedInstance === instanceId) {
+            state.selectedInstance = undefined;
+          }
         }),
 
       setCSoundStatus: (status) =>
@@ -173,6 +191,19 @@ export const useComposerStore = create<State & Actions>()(
       setMidiInstance: (name) =>
         set((state) => {
           state.midiInstance = name;
+        }),
+
+      setOverride: (instanceId, name, value) =>
+        set((state) => {
+          if (!state.overrides[instanceId]) {
+            state.overrides[instanceId] = {};
+          }
+          state.overrides[instanceId][name] = value;
+        }),
+
+      setSelectedInstance: (instanceId) =>
+        set((state) => {
+          state.selectedInstance = instanceId
         }),
     })
   ),

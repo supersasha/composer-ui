@@ -3,6 +3,8 @@ export type Rate = 'i' | 'k' | 'a';
 export type Input = {
   rate: Rate;
   init: number;
+  min?: number;
+  max?: number;
 };
 
 export type Output = {
