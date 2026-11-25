@@ -1,5 +1,7 @@
 massign 0, 0
 
+giOscHandle OSCinit 3002
+
 instr SetParam
 	S_inst = p4
 	S_name = p5
@@ -41,4 +43,20 @@ instr MidiRouter
         ;printks "kStatus: %d\n", 0, kStatus
     endif
 
+endin
+
+instr KnobsHandler
+  S_inst = ""
+  S_name = ""
+  kVal init 0
+
+nxtmsg:
+  kk OSClisten giOscHandle, "/knob", "ssf", S_inst, S_name, kVal
+  if (kk == 0) goto ex
+	S_chanName = GetChanInName:S(S_inst, S_name)
+  ;printks "inst=%s, name=%s, val=%f, chan=%s\\n", 0, S_inst, S_name, kVal, S_chanName
+  chnset kVal, S_chanName
+  kgoto nxtmsg
+
+ex:
 endin

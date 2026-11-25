@@ -193,8 +193,13 @@ ${this.generateScore()}
 ${this.generateSetParamsDefault()}
 ${this.links.generateConnectors()}
 ${this.generateMidiRouter()}
+${this.generateKnobsHandler()}
 ${this.generateNotes()}
 `;
+  }
+
+  private generateKnobsHandler(): string {
+    return 'i "KnobsHandler" 0 z';
   }
 
   private generateMidiRouter(): string {

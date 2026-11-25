@@ -1,9 +1,11 @@
 import { CsoundManager } from './csound-manager';
 import { WSServer } from './websocket';
+import { Client as OscClient } from 'node-osc';
 
 type Runtime = {
   csound: CsoundManager;
   ws: WSServer;
+  oscClient: OscClient;
   ready: Promise<void>;
   shutdownPromise?: Promise<void>;
 };
@@ -21,11 +23,13 @@ export async function startRuntime() {
   }
 
   const csound = new CsoundManager();
-  const ws = new WSServer(csound);
+  const oscClient = new OscClient('127.0.0.1', 3002);
+  const ws = new WSServer(csound, oscClient);
 
   const runtime: Runtime = {
     csound,
     ws,
+    oscClient,
     ready: Promise.resolve(),
   };
 
@@ -52,6 +56,7 @@ export async function startRuntime() {
 
       await csound.stop();
       await ws.close();
+      await oscClient.close();
 
       console.log('Runtime shutdown complete');
     })();

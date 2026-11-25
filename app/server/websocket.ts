@@ -5,13 +5,14 @@ import {
 
 import { CsoundManager } from './csound-manager';
 import { getInstrumentsDb } from './composer/instrument-db';
+import { Client as OscClient } from 'node-osc';
 
 export class WSServer {
   private alive = new WeakSet<WebSocket>();
   private wss: WebSocketServer;
   private heartbeat: NodeJS.Timeout;
 
-  constructor(private csound: CsoundManager) {
+  constructor(private csound: CsoundManager, private oscClient: OscClient) {
     this.wss = new WebSocketServer({
       port: 3001,
       host: '127.0.0.1',
@@ -147,6 +148,12 @@ export class WSServer {
           payload: { success: true },
         });
 
+        break;
+      }
+
+      case 'knob.valueChanged': {
+        const { inst, name, val } = message.payload;
+        await this.oscClient.send('/knob', inst, name, val);
         break;
       }
 

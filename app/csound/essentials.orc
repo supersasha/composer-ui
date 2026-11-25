@@ -26,12 +26,12 @@ endop
 
 opcode GetChanInName, S, SS
 	S_inst, S_name xin
-	S_prefix = sprintf("%s_i_", S_inst)
+	S_prefix = sprintfk("%s_i_", S_inst)
 	if IsDebug() == 1 then
 	  S_prefix = ""
 	endif	
 	
-	S_chanName = sprintf("%s%s", S_prefix, S_name)
+	S_chanName = sprintfk("%s%s", S_prefix, S_name)
 	xout S_chanName
 endop
 
