@@ -1,5 +1,5 @@
-import { SynthBuilder } from './client/synth-builder';
+import { Screen } from './client/screen';
 
 export default function Home() {
-  return <SynthBuilder />;
+  return <Screen />;
 }

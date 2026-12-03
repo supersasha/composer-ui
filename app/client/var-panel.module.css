@@ -1,0 +1,31 @@
+.container {
+  padding: 0.5em;
+}
+
+.container > * + * {
+  margin-top: 0.5em;
+}
+
+.container label {
+  display: block;
+}
+
+.container select {
+  display: block;
+}
+
+.variationDisplay h2 {
+  font-size: 1.0em;
+}
+
+.variationDisplay input {
+  width: 5em;
+}
+
+.addVariation input {
+  width: 8em;
+}
+
+.addVariation h2 {
+  font-size: 1.0em;
+}

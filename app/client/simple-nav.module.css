@@ -1,0 +1,14 @@
+.nav {
+  padding: 0 1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #def;
+}
+
+.nav:hover {
+  background-color: #678;
+}
+
+.selected {
+  background-color: #456;
+}

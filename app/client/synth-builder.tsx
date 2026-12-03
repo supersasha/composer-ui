@@ -1,6 +1,6 @@
 'use client'
 
-import styles from './synth-builder.module.css';
+import styles from './screen.module.css';
 import { Instruments } from './instruments';
 import { Scheme } from './scheme';
 import { DragDropProvider } from '@dnd-kit/react';
@@ -40,7 +40,7 @@ export function SynthBuilder() {
           }
         }}
       >
-        <div className={styles.container}>
+        <>
           <header className={styles.header}>
             <StartButton/>
             <MidiSelect id="MidiSelect"/>
@@ -55,7 +55,7 @@ export function SynthBuilder() {
           <aside className={styles.right}>
             {selectedInstance ? <InstanceProperties id={selectedInstance}/> : undefined}
           </aside>
-        </div>
+        </>
       </DragDropProvider>
     </WebSocketProvider>
   );

@@ -1,0 +1,188 @@
+import { ChangeEvent, useId, useState } from 'react'
+import { useComposerStore } from './state';
+import { usePianoRollStore } from './piano-roll-store';
+import { IntegerInput } from './integer-input';
+import { Message } from './modal';
+import styles from './var-panel.module.css';
+
+export function VariationsPanel() {
+  const instances = useComposerStore((state) => state.instances);
+
+  const activeInstanceId = usePianoRollStore((state) => state.activeInstanceId);
+  const setActiveInstanceId = usePianoRollStore((state) => state.setActiveInstanceId);
+
+  const activeVariation = usePianoRollStore((state) => state.activeVariation);
+  const setActiveVariation = usePianoRollStore((state) => state.setActiveVariation);
+
+
+  const [addingVar, setAddingVar] = useState(false);
+  const [displayError, setDisplayError] = useState('');
+  const rolls = usePianoRollStore((state) => state.rolls);
+  const addVariation = usePianoRollStore((state) => state.addVariation);
+
+  function handleInstChange(val: string) {
+    setActiveInstanceId(val);
+    setActiveVariation('');
+  }
+
+  function handleVarChange(val: string) {
+    setActiveVariation(val);
+  }
+
+  function handleAddVariationDone(res: AddVariationResult) {
+    setAddingVar(false);
+    if (res.result === 'ok') {
+      const { name, bars } = res;
+      if (!name) {
+        setDisplayError(`Variation name is empty`);
+      } else if (rolls[activeInstanceId]?.[name]) {
+        setDisplayError(`Variation '${name}' already exists for the instance '${instances[activeInstanceId].name}'`);
+      } else {
+        addVariation(activeInstanceId, name, bars);
+        setActiveVariation(name);
+      }
+    }
+  }
+
+  return (
+    <div className={styles.container}>
+      <Select
+        label="Instance:"
+        value={activeInstanceId}
+        items={Object.values(instances).map(({ id, name }) => ({ key: id, value: name }))}
+        onChange={handleInstChange}
+      />
+
+      <Select
+        label="Variation:"
+        value={activeVariation}
+        items={Object.keys(rolls[activeInstanceId] ?? []).map((name) => ({ key: name, value: name }))}
+        onChange={handleVarChange}
+      />
+
+      { activeInstanceId && !addingVar && <button onClick={() => setAddingVar(true)}>Add variation</button> }
+      { addingVar && <AddVariation onDone={handleAddVariationDone}/>}
+      { displayError && <Message message={displayError} close={() => setDisplayError('')}/>}
+      { activeInstanceId && activeVariation && !addingVar &&
+        <VariationDisplay
+          instanceId={activeInstanceId}
+          variation={activeVariation}
+          onVariationRemoved={() => setActiveVariation('')}
+        />
+      }
+    </div>
+  );
+}
+
+type VariationDisplayProps = {
+  instanceId: string;
+  variation: string;
+  onVariationRemoved: () => void;
+};
+
+function VariationDisplay(props: VariationDisplayProps) {
+  const { instanceId, variation, onVariationRemoved } = props;
+  const id = useId();
+  const bars = usePianoRollStore((state) => state.rolls[instanceId][variation].bars);
+  const setBars = usePianoRollStore((state) => state.setBars);
+  const removeVariation = usePianoRollStore((state) => state.removeVariation);
+
+  function handleClick() {
+    removeVariation(instanceId, variation);
+    onVariationRemoved();
+  }
+
+  return (
+    <div className={styles.variationDisplay}>
+      <h2>{variation}</h2>
+      <label htmlFor={id}>Bars:</label>
+      <IntegerInput
+        id={id}
+        min={1}
+        max={32}
+        dflt={bars}
+        onChange={(val) => setBars(instanceId, variation, val)}
+      />
+      <div>
+        <button onClick={handleClick}>Remove</button>
+      </div>
+    </div>
+  );
+}
+
+
+type AddVariationResult =
+  { result: 'ok', name: string, bars: number}
+  | { result: 'cancelled' };
+
+type AddVariationProps = {
+  onDone: (res: AddVariationResult) => void;
+}
+
+function AddVariation(props: AddVariationProps) {
+  const { onDone } = props;
+  const id = useId();
+  const nameId = `name-${id}`;
+  const barsId = `bars-${id}`;
+
+  const [name, setName] = useState('');
+  const [bars, setBars] = useState(1);
+
+  function handleNameChange(e: ChangeEvent<HTMLInputElement>) {
+    const val = e.target.value;
+    if (val.match(/^([a-zA-Z][a-zA-Z0-9]*)?$/)) {
+      setName(val);
+    }
+  }
+
+  function handleBarsChange(val: number) {
+    setBars(val);
+  }
+
+  return (
+    <div className={styles.addVariation}>
+      <h2>New variation</h2>
+      <label htmlFor={nameId}>Name:</label>
+      <input id={nameId} type="text" onChange={handleNameChange}/>
+
+      <label htmlFor={barsId}>Bars:</label>
+      <IntegerInput
+        id={barsId}
+        min={1}
+        max={32}
+        dflt={bars}
+        onChange={handleBarsChange}
+      />
+      <div>
+        <button onClick={() => onDone({ result: 'ok', name, bars })}>Done</button>
+        <button onClick={() => onDone({ result: 'cancelled' })}>Cancel</button>
+      </div>
+    </div>
+  );
+}
+
+type SelectProps = {
+  label: string;
+  value: string;
+  items?: {key: string; value: string;}[];
+  onChange?: (val: string) => void;
+};
+
+function Select(props: SelectProps) {
+  const id = useId();
+  const { value, items = [], onChange, label } = props;
+  return (
+    <div className={styles.select}>
+      <label htmlFor={id}>{label}</label>
+      <select id={id} value={value} onChange={(e) => onChange?.(e.target.value)}>
+        <option value="">Not selected</option>
+        {items.map(({ key, value }) => (
+          <option value={key} key={key}>
+            {value}
+          </option>
+        ))}
+      </select>
+    </div>
+  )
+}
+

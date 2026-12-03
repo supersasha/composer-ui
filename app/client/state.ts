@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { mutative } from 'zustand-mutative';
 import { InstrumentsDb } from '../json-types/instruments';
+import { subscribeWithSelector } from 'zustand/middleware';
 
 export type Point = {
   x: number;
@@ -69,7 +70,7 @@ export interface Actions {
 }
 
 export const useComposerStore = create<State & Actions>()(
-  mutative(
+  subscribeWithSelector(mutative(
     (set) => ({
       connections: [],
       instruments: {},
@@ -207,7 +208,7 @@ export const useComposerStore = create<State & Actions>()(
         }),
     })
   ),
-);
+));
 
 if (typeof window !== 'undefined') {
   (window as any).composerStore = useComposerStore;
