@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/Variation",
+  "definitions": {
+    "Variation": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "inst": {
+          "type": "string"
+        },
+        "bars": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Note"
+          }
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "inst",
+        "bars",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "Note": {
+      "type": "object",
+      "properties": {
+        "midiKey": {
+          "type": "number"
+        },
+        "start": {
+          "type": "number"
+        },
+        "len": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "midiKey",
+        "start",
+        "len"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

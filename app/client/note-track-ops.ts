@@ -7,7 +7,7 @@
 // 1/128 - 2
 // 1/256 - 1
 // Вроде норм, меньше вряд ли понадобится
-const BEAT_VAL = 64;
+export const BEAT_VAL = 64;
 
 export type Note = {
   start: number;

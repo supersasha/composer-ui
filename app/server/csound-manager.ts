@@ -1,10 +1,12 @@
 import { ChildProcessWithoutNullStreams } from 'child_process';
-import { spawn, type ChildProcess } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { EventEmitter } from 'node:events';
 import { Orchestra as OrchestraSpec } from '../json-types/orchestra';
 import { Orchestra } from './composer/orchestra';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { Composition } from './composer/composition';
+import { Bar } from './composer/sequencer';
 
 export type CsoundStatus =
   | 'stopped'
@@ -31,7 +33,7 @@ export class CsoundManager extends EventEmitter {
   }
 
   async start(spec: OrchestraSpec) {
-    console.log('Start with spec:', spec);
+    console.log('Start with spec:', JSON.stringify(spec, null, 2));
     if (this.child) {
       throw new Error('Csound is already running');
     }
@@ -42,6 +44,29 @@ export class CsoundManager extends EventEmitter {
     this.setStatus('starting');
 
     const orc = Orchestra.from(spec);
+    if (spec.composition) {
+      const comp = new Composition();
+      for (const vr of spec.composition.variations) {
+        const bars = Array.from<Bar, Bar>({length: vr.bars}, () => ({}));
+        bars[0] = {
+          $start: vr.notes.map((n) => n.start),
+          $dur: vr.notes.map((n) => n.len),
+          $note: vr.notes.map((n) => n.midiKey),
+        };
+        comp.addVariation(vr.name, vr.inst, { bars });
+      }
+      for (const step of spec.composition.steps) {
+        for (const change of step.changes) {
+          if (change.type === 'play') {
+            comp.vrn(change.instance, change.variation!);
+          } else {
+            comp.rm(change.instance);
+          }
+        }
+        comp.end(step.cycles);
+      }
+      orc.recordComposition(comp, 0);
+    }
     const csd = orc.generate();
 
     const path = join(process.cwd(), '/tmp.csd');

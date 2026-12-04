@@ -169,6 +169,9 @@ useComposerStore.subscribe(
         prState.removeInstance(instId);
       }
     }
+    for (const step of prState.composition.steps) {
+      step.changes = step.changes.filter((ch) => !!instances[ch.instance]);
+    }
   }
 );
 

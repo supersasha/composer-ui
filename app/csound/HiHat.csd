@@ -18,7 +18,7 @@ instr HiHat
   iLen = GetVal:i(S_inst, "len")
   kCutoff = GetVal:k(S_inst, "cutoff")
 
-  aEnv expsegr 1, iLen, 0.0000001
+  aEnv expseg 1, iLen, 0.0000001
   aNoise rand iAmp
 
   aHP buthp aNoise, kCutoff

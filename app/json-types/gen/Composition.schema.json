@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/Composition",
+  "definitions": {
+    "Composition": {
+      "type": "object",
+      "properties": {
+        "variations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Variation"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CompositionStep"
+          }
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "variations",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "Variation": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "inst": {
+          "type": "string"
+        },
+        "bars": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Note"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "inst",
+        "bars",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "Note": {
+      "type": "object",
+      "properties": {
+        "midiKey": {
+          "type": "number"
+        },
+        "start": {
+          "type": "number"
+        },
+        "len": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "midiKey",
+        "start",
+        "len"
+      ],
+      "additionalProperties": false
+    },
+    "CompositionStep": {
+      "type": "object",
+      "properties": {
+        "cycles": {
+          "type": "number"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CompositionChange"
+          }
+        }
+      },
+      "required": [
+        "cycles",
+        "changes"
+      ],
+      "additionalProperties": false
+    },
+    "CompositionChange": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "play",
+            "stop"
+          ]
+        },
+        "instance": {
+          "type": "string"
+        },
+        "variation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "instance"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
