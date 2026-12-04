@@ -1,0 +1,29 @@
+.step {
+  background-color: #aba;
+  border: 2px solid white;
+  border-radius: 0.2em;
+}
+
+.change {
+  display: flex;
+  align-items: center;
+}
+
+.step .body {
+  display: flex;
+}
+
+.step .cycles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step .changes {
+  padding: 0 1em;
+}
+
+.step .header {
+  display: flex;
+  flex-direction: row-reverse;
+}

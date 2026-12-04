@@ -1,3 +1,4 @@
+import { Composition } from './composition';
 import { PianoRoll } from './piano-roll';
 import styles from './screen.module.css';
 import { StartButton } from './start-button';
@@ -16,7 +17,7 @@ export function VariationsBuilder() {
         <PianoRoll/>
       </main>
       <aside className={styles.right}>
-        Right
+        <Composition/>
       </aside>
     </>
   );

@@ -1,0 +1,19 @@
+.close {
+  width: 12px;
+  height: 12px;
+  cursor: pointer;
+}
+
+.close svg {
+  display: block;
+}
+
+.close svg line {
+  stroke: beige;
+  stroke-width: 10px;
+}
+
+.close:hover {
+  background-color:crimson;
+}
+

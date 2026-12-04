@@ -18,6 +18,24 @@ export type Variation = {
   tracks: Record<number, Note[]>;
 }
 
+export type CompositionChange = {
+  type: 'play';
+  instance: string;
+  variation: string;
+} | {
+  type: 'stop';
+  instance: string;
+}
+
+export type CompositionStep = {
+  cycles: number;
+  changes: CompositionChange[];
+}
+
+export type Composition = {
+  steps: CompositionStep[];
+}
+
 export type State = {
   settings: Settings;
   activeInstanceId: string;
@@ -25,6 +43,7 @@ export type State = {
 
   // instanceId -> variation -> PianoRoll
   rolls: Record<string, Record<string, Variation>>;
+  composition: Composition;
 };
 
 export type Actions = {
@@ -35,6 +54,12 @@ export type Actions = {
   removeInstance(instanceId: string): void;
   setActiveInstanceId(instanceId: string): void;
   setActiveVariation(variation: string): void;
+
+  addCompositionStep(idx: number): void;
+  removeCompositionStep(idx: number): void;
+  addCompositionStepChange(idx: number, change: CompositionChange): void;
+  removeCompositionStepChange(idx: number, chIdx: number): void;
+  setCompositionStepCycles(idx: number, cycles: number): void;
 };
 
 export const usePianoRollStore = create<State & Actions>()(
@@ -50,6 +75,10 @@ export const usePianoRollStore = create<State & Actions>()(
 
       // TODO: remove all inside rolls
       rolls: {
+      },
+
+      composition: {
+        steps: []
       },
 
       activeInstanceId: '',
@@ -91,8 +120,41 @@ export const usePianoRollStore = create<State & Actions>()(
       removeInstance: (instanceId) =>
         set((state) => {
           delete state.rolls[instanceId];
-          state.activeInstanceId = '';
-          state.activeVariation = '';
+          if (instanceId === state.activeInstanceId) {
+            state.activeInstanceId = '';
+            state.activeVariation = '';
+          }
+        }),
+
+      addCompositionStep: (idx) =>
+        set((state) => {
+          state.composition.steps.splice(idx, 0, { cycles: 1, changes: [] });
+        }),
+
+      addCompositionStepChange: (idx, change) =>
+        set((state) => {
+          const newChanges = state
+            .composition
+            .steps[idx]
+            .changes
+            .filter(({ instance }) => instance !== change.instance);
+          newChanges.push(change);
+          state.composition.steps[idx].changes = newChanges;
+        }),
+
+      setCompositionStepCycles: (idx, cycles) =>
+        set((state) => {
+          state.composition.steps[idx].cycles = cycles;
+        }),
+
+      removeCompositionStep: (idx) =>
+        set((state) => {
+          state.composition.steps.splice(idx, 1);
+        }),
+
+      removeCompositionStepChange: (idx, chIdx) =>
+        set((state) => {
+          state.composition.steps[idx].changes.splice(chIdx, 1);
         }),
     })
   )
@@ -101,9 +163,11 @@ export const usePianoRollStore = create<State & Actions>()(
 useComposerStore.subscribe(
   (state) => state.instances,
   (instances, _) => {
-    const instId = usePianoRollStore.getState().activeInstanceId;
-    if (instId && !instances[instId]) {
-      usePianoRollStore.getState().removeInstance(instId);
+    const prState = usePianoRollStore.getState();
+    for (const instId of Object.keys(prState.rolls)) {
+      if (!instances[instId]) {
+        prState.removeInstance(instId);
+      }
     }
   }
 );

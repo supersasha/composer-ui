@@ -41,6 +41,7 @@
   grid-row: main;
   grid-column: right;
   background-color: #345;
+  padding: 0.5em;
 }
 
 .main {

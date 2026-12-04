@@ -4,6 +4,7 @@ import { InstanceState, useComposerStore } from './state';
 import { useEffect, useRef } from 'react';
 import { PortIn } from './port-in';
 import { PortOut } from './port-out';
+import { CloseButton } from './close-button';
 
 export function Instance({ id, name, x, y }: InstanceState) {
   const { ref } = useDraggable({ id });
@@ -48,15 +49,7 @@ export function Instance({ id, name, x, y }: InstanceState) {
       ref={ref}
       onClick={handleClick}
     >
-      <div className={styles.close}>
-        <svg width="100%" height="100%" onClick={(event) => {
-          event.stopPropagation();
-          removeInstance(id);
-        }}>
-          <line x1={2} y1={2} x2={10} y2={10}></line>
-          <line x1={10} y1={2} x2={2} y2={10}></line>
-        </svg>
-      </div>
+      <CloseButton className={styles.close} onClick={() => removeInstance(id)}/>
       <div className={styles.ports}>
         {hasAudioInputs && <PortIn ref={inPortRef} instanceId={id}/>}
       </div>

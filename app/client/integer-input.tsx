@@ -1,4 +1,4 @@
-import { ChangeEvent, FocusEvent, useEffect, useId, useState } from "react";
+import { ChangeEvent, FocusEvent, useEffect, useState } from "react";
 
 export type IntegerInputProps = {
   id: string;

@@ -41,7 +41,7 @@
 
 .close svg line {
   stroke: beige;
-  stroke-width: 1px;
+  stroke-width: 10px;
 }
 
 .close:hover {
