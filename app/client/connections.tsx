@@ -8,15 +8,27 @@ export function ConnectionsLayer() {
   const startedConnection = useComposerStore((state) => state.startedConnection);
   const connections = useComposerStore((state) => state.connections);
   const instances = useComposerStore((state) => state.instances);
+  const removeConnection = useComposerStore((state) => state.removeConnection);
 
   const lines: React.JSX.Element[] = [];
   for (const conn of connections) {
     const p1 = instances[conn.from].ports.out.coords;
     const p2 = instances[conn.to].ports.in.coords;
+    const classNames = [styles.connectionLine];
+    if (startedConnection?.pointer) {
+      classNames.push(styles.isConnecting);
+    }
     lines.push((
-      <line key={`conn-${conn.from}-${conn.to}`} className={styles.connectionLine}
+      <line
+        key={`conn-${conn.from}-${conn.to}`}
+        className={classNames.join(' ')}
         x1={p1?.x} y1={p1?.y}
         x2={p2?.x} y2={p2?.y}
+        onClick={(e) => {
+          if (e.ctrlKey) {
+            removeConnection(conn.from, conn.to);
+          }
+        }}
       />
     ));
   }
@@ -26,7 +38,7 @@ export function ConnectionsLayer() {
     const outPortCoords = instances[startedConnection.instanceId].ports.out.coords;
     if (outPortCoords) {
       lines.push((
-        <line key="started-connection" className={styles.connectionLine}
+        <line key="started-connection" className={styles.connectionLineTmp}
           x1={outPortCoords.x} y1={outPortCoords.y}
           x2={pointerCoords.x} y2={pointerCoords.y}
         />

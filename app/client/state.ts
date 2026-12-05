@@ -59,7 +59,7 @@ export interface Actions {
   startConnection(instanceId: string): void;
   endConnection(instanceId: string): void;
   cancelConnection(): void;
-  removeConnection(instanceId: string): void;
+  removeConnection(instanceIdFrom: string, instanceIdTo: string): void;
   setPointerCoords(x: number, y: number): void;
   removeInstance(instanceId: string): void;
 
@@ -165,9 +165,11 @@ export const useComposerStore = create<State & Actions>()(
             state.startedConnection = undefined;
           }
         }),
-      removeConnection: (instanceId) =>
+      removeConnection: (instanceIdFrom, instanceIdTo) =>
         set((state) => {
-          state.connections = state.connections.filter((c) => c.to !== instanceId);
+          state.connections = state.connections.filter((c) =>
+            c.from !== instanceIdFrom || c.to !== instanceIdTo
+          );
         }),
 
       removeInstance: (instanceId) =>

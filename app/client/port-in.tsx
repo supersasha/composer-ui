@@ -8,7 +8,6 @@ export type PortInProps = ComponentPropsWithRef<'div'> & {
 
 export function PortIn({ ref, instanceId }: PortInProps) {
   const endConnection = useComposerStore((state) => state.endConnection);
-  const removeConnection = useComposerStore((state) => state.removeConnection);
   const connectionInstanceId = useComposerStore((state) => state.startedConnection?.instanceId);
   return (
     <div
@@ -16,9 +15,7 @@ export function PortIn({ ref, instanceId }: PortInProps) {
       ref={ref}
       onClick={(event) => {
         event.stopPropagation();
-        if (!connectionInstanceId) {
-          removeConnection(instanceId);
-        } else if (connectionInstanceId !== instanceId) {
+        if (connectionInstanceId && connectionInstanceId !== instanceId) {
           endConnection(instanceId);
         }
       }}

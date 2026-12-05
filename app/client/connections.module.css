@@ -8,7 +8,23 @@
 }
 
 .connectionLine {
+  pointer-events: all;
   stroke-width: 4px;
   stroke: rgba(17, 85, 136, 0.5); /*#158;*/
   stroke-linecap: round;
+}
+
+.connectionLine:hover {
+  stroke-width: 6px;
+  stroke: lightcoral;
+}
+
+.connectionLineTmp {
+  stroke-width: 4px;
+  stroke: rgba(17, 85, 136, 0.5); /*#158;*/
+  stroke-linecap: round;
+}
+
+.connectionLine.isConnecting {
+  pointer-events: none;
 }
