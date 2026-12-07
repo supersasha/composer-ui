@@ -31,7 +31,7 @@ export class Orchestra {
   }
 
   static from(spec: OrchestraSpec) {
-    const orc = new Orchestra();
+    const orc = new Orchestra({ beatsPerMinute: spec.tempo });
     for (const inst of spec.instances) {
       orc.addInstance(inst.instr, inst.name, {
         overrides: inst.overrides,

@@ -13,6 +13,7 @@ export function StartButton() {
 
   const rolls = usePianoRollStore((state) => state.rolls);
   const compSteps = usePianoRollStore((state) => state.composition.steps);
+  const tempo = usePianoRollStore((state) => state.settings.tempo);
 
   let text = `...${status}...`;
   if (status === 'running') {
@@ -63,6 +64,7 @@ export function StartButton() {
 
       const midiInst = midiInstance ? instances[midiInstance].name: undefined;
       const payload: Orchestra = {
+        tempo,
         instances: Object.values(instances).map(({ instr, id, name }) => ({
           instr,
           name,

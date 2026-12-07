@@ -40,6 +40,7 @@ export interface Composition {
 }
 
 export interface Orchestra {
+  tempo: number;
   instances: Instance[];
   audioLinks: AudioLink[];
   midiInst?: string;

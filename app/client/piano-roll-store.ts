@@ -4,6 +4,7 @@ import { Note } from './note-track-ops';
 import { useComposerStore } from './state';
 
 export type Settings = {
+  tempo: number;
   beatsPerBar: number;
   pixelsPerBeat: number;
   lowestMidiKey: number;
@@ -60,17 +61,21 @@ export type Actions = {
   addCompositionStepChange(idx: number, change: CompositionChange): void;
   removeCompositionStepChange(idx: number, chIdx: number): void;
   setCompositionStepCycles(idx: number, cycles: number): void;
+
+  setTempo(tempo: number): void;
+  zoom(inc: number): void;
 };
 
 export const usePianoRollStore = create<State & Actions>()(
   mutative(
     (set) => ({
       settings: {
+        tempo: 120,
         beatsPerBar: 4,
-        pixelsPerBeat: 100,
+        pixelsPerBeat: 96,
         lowestMidiKey: 36,
         highestMidiKey: 84,
-        snapSubdivision: 4,
+        snapSubdivision: 4
       },
 
       // TODO: remove all inside rolls
@@ -155,6 +160,22 @@ export const usePianoRollStore = create<State & Actions>()(
       removeCompositionStepChange: (idx, chIdx) =>
         set((state) => {
           state.composition.steps[idx].changes.splice(chIdx, 1);
+        }),
+
+      setTempo: (tempo) =>
+        set((state) => {
+          state.settings.tempo = tempo;
+        }),
+
+      zoom: (inc) =>
+        set((state) => {
+          if (inc > 0) {
+            state.settings.snapSubdivision *= 2;
+            state.settings.pixelsPerBeat *= 2;
+          } else if (inc < 0) {
+            state.settings.snapSubdivision /= 2;
+            state.settings.pixelsPerBeat /= 2;
+          }
         }),
     })
   )

@@ -1,0 +1,7 @@
+.trackZoom {
+  display: flex;
+}
+
+.trackZoom button {
+  margin: 0 0.5em;
+}
