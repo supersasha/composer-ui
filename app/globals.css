@@ -12,3 +12,21 @@ body {
   font-family: Helvetica, Arial, sans-serif;
 }
 
+button {
+  background-color: #eda;
+  border: 1px solid #343;
+}
+
+button:hover {
+  background-color: #efe;
+}
+
+button:active {
+  background-color: #cec;
+}
+
+input, select {
+  border: 1px solid;
+  border-radius: 0.2em;
+}
+

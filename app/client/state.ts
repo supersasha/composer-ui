@@ -1,6 +1,5 @@
 import { create } from 'zustand';
 import { mutative } from 'zustand-mutative';
-import { InstrumentsDb } from '../json-types/instruments';
 import { subscribeWithSelector } from 'zustand/middleware';
 
 export type Point = {
@@ -38,7 +37,7 @@ export type Connection = {
 };
 
 export interface State {
-  instruments: InstrumentsDb,
+  instrumentsReady: boolean;
   instances: Record<string, InstanceState>;
   instrCnt: Record<string, number>;
   connections: Connection[];
@@ -52,7 +51,6 @@ export interface State {
 }
 
 export interface Actions {
-  setInstruments(db: InstrumentsDb): void;
   dropInstance(srcId: string, x: number, y: number): void;
   setPortCoords(instanceId: string, what: keyof InstancePorts, x: number, y: number): void;
   setSchemeCoords(x: number, y: number): void;
@@ -67,13 +65,14 @@ export interface Actions {
   setMidiInstance(name: string): void;
   setOverride(instanceId: string, name: string, value: number): void;
   setSelectedInstance(instanceId: string): void;
+  setInstrumentsReady(ready: boolean): void;
 }
 
 export const useComposerStore = create<State & Actions>()(
   subscribeWithSelector(mutative(
     (set) => ({
       connections: [],
-      instruments: {},
+      instrumentsReady: false,
       instances: {},
       instrCnt: {},
       schemeCoords: undefined,
@@ -82,11 +81,6 @@ export const useComposerStore = create<State & Actions>()(
       csoundStatus: 'unknown',
       midiInstance: undefined,
       selectedInstance: undefined,
-
-      setInstruments: (db) =>
-        set((state) => {
-          state.instruments = db
-        }),
 
       dropInstance: (srcId, x, y) =>
         set((state) => {
@@ -207,6 +201,11 @@ export const useComposerStore = create<State & Actions>()(
       setSelectedInstance: (instanceId) =>
         set((state) => {
           state.selectedInstance = instanceId
+        }),
+
+      setInstrumentsReady: (ready) =>
+        set((state) => {
+          state.instrumentsReady = ready;
         }),
     })
   ),

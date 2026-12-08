@@ -35,7 +35,8 @@ export class CsoundManager extends EventEmitter {
   async start(spec: OrchestraSpec) {
     console.log('Start with spec:', JSON.stringify(spec, null, 2));
     if (this.child) {
-      throw new Error('Csound is already running');
+      //throw new Error('Csound is already running');
+      await this.stop();
     }
 
     this.stopping = false;

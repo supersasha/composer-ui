@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { wsClient } from './ws-client';
 import { useComposerStore } from './state';
+import { setInstruments } from './instruments-db';
 
 export function WebSocketProvider({
   children,
@@ -10,7 +11,7 @@ export function WebSocketProvider({
   children: React.ReactNode;
 }) {
   const setCSoundStatus = useComposerStore((state) => state.setCSoundStatus);
-  const setInstruments = useComposerStore((state) => state.setInstruments);
+  const setReady = useComposerStore((state) => state.setInstrumentsReady);
 
   useEffect(() => {
     wsClient.connect();
@@ -21,6 +22,7 @@ export function WebSocketProvider({
 
     wsClient.on('instruments.db', (payload) => {
       setInstruments(payload);
+      setReady(true);
     });
 
     return () => {

@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import { PortIn } from './port-in';
 import { PortOut } from './port-out';
 import { CloseButton } from './close-button';
+import { getInstr } from './instruments-db';
 
 export function Instance({ id, name, x, y }: InstanceState) {
   const { ref } = useDraggable({ id });
@@ -14,7 +15,12 @@ export function Instance({ id, name, x, y }: InstanceState) {
   const removeInstance = useComposerStore((state) => state.removeInstance);
   const setSelectedInstance = useComposerStore((state) => state.setSelectedInstance);
   const isSelected = useComposerStore((state) => state.selectedInstance === id);
-  const instr = useComposerStore((state) => state.instruments[state.instances[id].instr]);
+  const instr = useComposerStore((state) => getInstr(state.instances[id].instr));
+
+  if (!instr) {
+    return null;
+  }
+
   const hasAudioInputs = instr.inputs.L && instr.inputs.R;
   const hasAudioOutputs = instr.outputs.L && instr.outputs.R;
 

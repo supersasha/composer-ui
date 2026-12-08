@@ -2,12 +2,15 @@
 
 import styles from './instruments.module.css';
 import { useDraggable } from '@dnd-kit/react';
+import { getInstruments } from './instruments-db';
 import { useComposerStore } from './state';
 
 export function Instruments() {
-  const instruments = useComposerStore((state) => 
-    state.instruments
-  );
+  const ready = useComposerStore((state) => state.instrumentsReady);
+  if (!ready) {
+    return null;
+  }
+  const instruments = getInstruments();
   const instrNames = Object.values(instruments).map((instr) => instr.name);
   const instrComps = instrNames.map(
     (instr) => (<Instrument name={instr} key={instr}/>)
