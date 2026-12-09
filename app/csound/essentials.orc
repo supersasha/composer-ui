@@ -15,6 +15,7 @@ opcode IsDebug, i, 0
   xout iDebug
 endop
 
+; obsolete, don't use
 opcode P4ToAmp, i, i
   ip4 xin
   iAmp = ip4
@@ -22,6 +23,23 @@ opcode P4ToAmp, i, i
     iAmp = ampdbfs(ip4)
   endif
   xout iAmp
+endop
+
+; iVel = 0..1
+opcode VelToAmp, i, i
+  iVel xin
+  xout iVel * iVel
+endop
+
+; iVol - volume in dB
+opcode VolToAmp, i, i
+  iVol xin
+  xout ampdbfs(iVol)
+endop
+
+opcode VolToAmpk, k, k
+  kVol xin
+  xout ampdbfs(kVol)
 endop
 
 opcode GetChanInName, S, SS
@@ -50,6 +68,7 @@ opcode GetVal, i, SS
 	xout iVal
 endop
 
+; Use with GetVal:k !!! (note :k at the end) or it will work with i-rate
 opcode GetVal, k, SS
 	S_inst, S_name xin
 	S_chanName = GetChanInName:S(S_inst, S_name)

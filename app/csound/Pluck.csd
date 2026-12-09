@@ -13,21 +13,22 @@ chn_k "pluck",3
 
 
 instr Pluck
-  iAmp = P4ToAmp(p4)
   iFreq = cpsmidinn(p5)
   S_inst = p6
+  iVol = GetVal(S_inst, "vol")
+  iAmp = VolToAmp(iVol)
+
   iPlk = GetVal:i(S_inst, "pluck")
   kPick = GetVal:k(S_inst, "pick")
   kRefl = GetVal:k(S_inst, "refl")
 
   aExcite = 0
   ;aSig = repluck:a(0.75, iAmp, iFreq, 0.15, 0.6, aExcite)
-  aSig = repluck:a(iPlk, iAmp, iFreq, kPick, kRefl, aExcite)
+  aSig = repluck:a(iPlk, 1 /* Should be velocity-driven amplitude */, iFreq, kPick, kRefl, aExcite)
   aSig dcblock2 aSig
-  ;aSig = moogladder:a(aSig, 1500, 0)
   aEnv = madsr:a(0.02, 0.1, 0.5, 0.1)
 
-  OutAll S_inst, aSig * aEnv
+  OutAll S_inst, aSig * aEnv * iAmp
 endin
 
 </CsInstruments>

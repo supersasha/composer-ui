@@ -79,9 +79,9 @@ export class Instance {
     }
     const start = note['$start'];
     const dur = note['$dur'];
-    const vol = note['$vol'] ?? 0;
+    const vel = note['$vel'] ?? 1;
     const nn = note['$note'] ?? 0;
-    res += `i "${this.instr}" ${start} ${dur} ${vol} ${nn} "${this.name}"\n`;
+    res += `i "${this.instr}" ${start} ${dur} ${vel} ${nn} "${this.name}"\n`;
     return res;
   }
 }

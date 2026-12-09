@@ -53,6 +53,7 @@ export class CsoundManager extends EventEmitter {
           $start: vr.notes.map((n) => n.start),
           $dur: vr.notes.map((n) => n.len),
           $note: vr.notes.map((n) => n.midiKey),
+          $vel: 1, // TODO
         };
         comp.addVariation(vr.name, vr.inst, { bars });
       }
@@ -108,6 +109,7 @@ export class CsoundManager extends EventEmitter {
 
   async stop() {
     if (!this.child || !this.closePromise) {
+      this.setStatus('stopped');
       return;
     }
 

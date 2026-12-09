@@ -25,9 +25,10 @@ chn_k "ModEnvFrom",3
 chn_k "QFreq",3
 
 instr KeysFm
-  iAmp = P4ToAmp(p4)
   iFreq = cpsmidinn(p5)
   S_inst = p6
+  iVol = GetVal(S_inst, "vol")
+  iAmp = VolToAmp(iVol)
 
   kQFreq = GetVal:k(S_inst, "QFreq")
   iModEnvFrom = GetVal:i(S_inst, "ModEnvFrom")
@@ -47,7 +48,7 @@ instr KeysFm
   ;outvalue "Disp1", k(aMod2)
 
   aMod = poscil:a(iFreq*aModEnv, iFreq*kQFreq*(1+aMod2))
-  aSig = poscil:a(iAmp, iFreq+aMod)
+  aSig = poscil:a(1, iFreq+aMod)
 
   ;aSig = moogladder:a(aSig, 10*iFreq, 0.0)
 
@@ -55,7 +56,7 @@ instr KeysFm
 
   aSig *= 0.2
 
-  OutAll S_inst, aSig
+  OutAll S_inst, aSig*iAmp
 endin
 
 </CsInstruments>

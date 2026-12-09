@@ -41,7 +41,7 @@ export function Knob(props: KnobProps) {
         if (!ptr || !onChange) {
           return;
         }
-        const scale = 0.01;
+        const scale = e.altKey ? 0.001 : 0.01;
         let newRVal = ptr.val0 + (ptr.y0 - e.clientY) * scale;
         if (newRVal < 0) {
           newRVal = 0;

@@ -9,9 +9,10 @@
 giPrePiano_TabZero = ftgen:i(0, 0, 8, 2, 0)
 
 instr PrePiano
-	iAmp = P4ToAmp(p4)
 	iFreq = cpsmidinn(p5)
   S_inst = p6
+  iVol = GetVal(S_inst, "vol")
+  iAmp = VolToAmp(iVol)
 
 	aEnv = madsr:a(0.01, 0.1, 1, 0.5)
 	aL, aR prepiano \
@@ -27,12 +28,12 @@ instr PrePiano
 		2000, \            ;freq of natural vibrations of hammer
 		0, \           ;initial pos of hammer
 		0.13, \            ;позиция удара молоточка от 0 до 1
-		iAmp*100, \        ;скорость удара
+		1 /* Should be velocity */ *100, \        ;скорость удара
 		0.0, \               ;scanning frequency of the reading place
 		0.1, \             ;scanning frequency spread. 
 		giPrePiano_TabZero, \
 		giPrePiano_TabZero
-	aQ = 1*aEnv
+	aQ = iAmp*aEnv
 	OutLR S_inst, aL*aQ, aR*aQ
 endin
 

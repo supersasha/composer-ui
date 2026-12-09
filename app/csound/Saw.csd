@@ -25,10 +25,14 @@ chn_k "gain",3
 
 
 instr Saw
-  iAmp = P4ToAmp(p4)
   iFreq = cpsmidinn(p5)
   S_inst = p6
-  kGain = GetVal:k(S_inst, "gain")
+  iVol = GetVal:i(S_inst, "vol")
+  iAmp = VolToAmp(iVol)
+
+  iVel = p4
+  iVelAmp = VelToAmp(iVel)
+
   kCutoff = GetVal:k(S_inst, "cutoff")
   kReson = GetVal:k(S_inst, "reson")
   kFModAmp = GetVal:k(S_inst, "fmodamp")
@@ -48,7 +52,7 @@ instr Saw
 
   aEnv mxadsr iEnvA, iEnvD, iEnvS, iEnvR 
   ;aSig vco2 iAmp, iFreq;, 2, 0.9
-  
+
   aSig poscil iAmp, iFreq, giSawTab
   aSig2 poscil iAmp/2, iFreq/2;, giSawTab
   aSig3 =0;poscil iAmp/3, iFreq/3;, giSawTab
@@ -59,9 +63,9 @@ instr Saw
   aFltEnv mxadsr iFEnvA, iFEnvD, iFEnvS, iFEnvR
   aFltMod poscil kFModAmp, kFModFreq
   aResEnv = kReson*aFltEnv
-  aSig moogladder aSig, aFltEnv*(1+aFltMod)*kCutoff*iAmp, aResEnv*iAmp
+  aSig moogladder aSig, aFltEnv*(1+aFltMod)*kCutoff*iVelAmp, aResEnv*iVelAmp
 
-  OutAll S_inst, kGain*aSig*aEnv
+  OutAll S_inst, aSig*aEnv*iAmp
 endin
 
 </CsInstruments>

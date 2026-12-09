@@ -9,13 +9,11 @@
 ;;channels
 chn_k "pregain",3
 
-
 instr Kick
-  iAmp = P4ToAmp(p4)
-  ;printf_i "iAmp = %f\n", 1, iAmp
   S_inst = p6
   kPregain = GetVal:k(S_inst, "pregain")
-	printf "pregain = %f\n", 1, kPregain 
+  iVol = GetVal:i(S_inst, "vol")
+  iAmp = VolToAmp(iVol)
 
   ; Амплитудная огибающая
   aEnv linsegr 1, 0.02, 0.7, 0.1, 0.3, 0.2, 0

@@ -7,8 +7,9 @@
 #include "../../composer/csound/essentials.orc"
 
 instr Clap
-  iAmp = P4ToAmp(p4)
   S_inst = p6
+  iVol = GetVal(S_inst, "vol")
+  iAmp = VolToAmp(iVol)
   aEnv linseg 1, 0.01, 0.3, 0.05, 0
   aNoise rand 0.7
 

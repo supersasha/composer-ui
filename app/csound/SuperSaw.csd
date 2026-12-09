@@ -15,10 +15,10 @@ chn_k "cutoff",3
 chn_k "detune",3
 
 instr SuperSaw
-  ;printf_i "SAW1 START: p1=%f note=%d\n", 1, p1, p5
-	iAmp = P4ToAmp(p4)
 	iFreq = cpsmidinn(p5)
 	S_inst = p6
+  iVol = GetVal:i(S_inst, "vol")
+  iAmp = VolToAmp(iVol)
   kDetune = GetVal:k(S_inst, "detune")
   kCutoff = GetVal:k(S_inst, "cutoff")
   iEnvA = GetVal:i(S_inst, "envA")
@@ -31,20 +31,20 @@ instr SuperSaw
 
   aEnv = madsr:a(iEnvA, iEnvD, iEnvS, iEnvR)
 
-	aSig0 = vco2:a(iAmp, iFreq * (1 + (0 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
-	aSig1 = vco2:a(iAmp, iFreq * (1 + (1 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
-	aSig2 = vco2:a(iAmp, iFreq * (1 + (2 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
-	aSig3 = vco2:a(iAmp, iFreq * (1 + (3 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
-	aSig4 = vco2:a(iAmp, iFreq * (1 + (4 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
-	aSig5 = vco2:a(iAmp, iFreq * (1 + (5 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
-	aSig6 = vco2:a(iAmp, iFreq * (1 + (6 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
-	aSig7 = vco2:a(iAmp, iFreq * (1 + (7 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
-	aSig8 = vco2:a(iAmp, iFreq * (1 + (8 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
+	aSig0 = vco2:a(1, iFreq * (1 + (0 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
+	aSig1 = vco2:a(1, iFreq * (1 + (1 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
+	aSig2 = vco2:a(1, iFreq * (1 + (2 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
+	aSig3 = vco2:a(1, iFreq * (1 + (3 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
+	aSig4 = vco2:a(1, iFreq * (1 + (4 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
+	aSig5 = vco2:a(1, iFreq * (1 + (5 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
+	aSig6 = vco2:a(1, iFreq * (1 + (6 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
+	aSig7 = vco2:a(1, iFreq * (1 + (7 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
+	aSig8 = vco2:a(1, iFreq * (1 + (8 - iK)*kDetune/iCount), 0, 0, random:i(0, 1)); 
 
 	aSig = (aSig0 + aSig1 + aSig2 + aSig3 + aSig4 + aSig5 + aSig6 + aSig7 + aSig8) / 9
 	aSig = moogladder:a(aSig, kCutoff, 0)
 
-	OutAll S_inst, aSig * aEnv
+	OutAll S_inst, aSig * aEnv * iAmp
   ;outall aSig * aEnv
 endin
 

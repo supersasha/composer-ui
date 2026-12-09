@@ -11,19 +11,19 @@ chn_k "cutoff",3
 chn_k "len",3
 
 instr HiHat
-  iAmp = P4ToAmp(p4)
-  ;printf_i "Amp: %f", 1, iAmp  
   S_inst = p6
-  
+  iVol = GetVal(S_inst, "vol")
+  iAmp = VolToAmp(iVol)
+
   iLen = GetVal:i(S_inst, "len")
   kCutoff = GetVal:k(S_inst, "cutoff")
 
   aEnv expseg 1, iLen, 0.0000001
-  aNoise rand iAmp
+  aNoise rand 1
 
   aHP buthp aNoise, kCutoff
 
-  OutAll S_inst, aHP * aEnv
+  OutAll S_inst, aHP * aEnv * iAmp
 endin
 
 </CsInstruments>
