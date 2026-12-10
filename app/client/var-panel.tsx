@@ -60,9 +60,15 @@ export function VariationsPanel() {
         onChange={handleVarChange}
       />
 
-      { activeInstanceId && !addingVar && <button onClick={() => setAddingVar(true)}>Add variation</button> }
-      { addingVar && <AddVariation onDone={handleAddVariationDone}/>}
-      { displayError && <Message message={displayError} close={() => setDisplayError('')}/>}
+      { activeInstanceId && !addingVar &&
+        <button onClick={() => setAddingVar(true)}>Add variation</button>
+      }
+      { addingVar &&
+        <AddVariation onDone={handleAddVariationDone}/>
+      }
+      { displayError &&
+        <Message message={displayError} close={() => setDisplayError('')}/>
+      }
       { activeInstanceId && activeVariation && !addingVar &&
         <VariationDisplay
           instanceId={activeInstanceId}

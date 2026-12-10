@@ -55,8 +55,8 @@ export function Instance({ id, name, x, y }: InstanceState) {
       ref={ref}
       onClick={handleClick}
     >
-      <CloseButton className={styles.close} onClick={() => removeInstance(id)}/>
       <div className={styles.ports}>
+        <CloseButton className={styles.close} onClick={() => removeInstance(id)}/>
         {hasAudioInputs && <PortIn ref={inPortRef} instanceId={id}/>}
       </div>
       <div className={styles.title}>{name}</div>
