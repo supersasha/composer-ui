@@ -111,6 +111,11 @@ export const usePianoRollStore = create<State & Actions>()(
       removeVariation: (instanceId, variation) =>
         set((state) => {
           delete state.rolls[instanceId][variation];
+          for (const step of state.composition.steps) {
+            step.changes = step.changes.filter(
+              (c) => c.type !== 'play' || c.variation !== variation
+            );
+          }
         }),
 
       setActiveInstanceId: (instanceId) =>
@@ -133,6 +138,9 @@ export const usePianoRollStore = create<State & Actions>()(
           if (instanceId === state.activeInstanceId) {
             state.activeInstanceId = '';
             state.activeVariation = '';
+          }
+          for (const step of state.composition.steps) {
+            step.changes = step.changes.filter((c) => c.instance !== instanceId);
           }
         }),
 

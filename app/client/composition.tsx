@@ -1,16 +1,44 @@
 import { useEffect, useState } from 'react';
 import { CloseButton } from './close-button';
 import styles from './composition.module.css'
-import { CompositionChange, usePianoRollStore } from './piano-roll-store';
+import { CompositionChange, usePianoRollStore, Variation } from './piano-roll-store';
 import { useComposerStore } from './state';
+
+function finalInstVar(
+  rolls: Record<string, Record<string, Variation>>,
+  selectedInst: string,
+  selectedVar: string
+): [string, string] {
+  if (selectedInst && selectedVar && rolls[selectedInst]?.[selectedVar]) {
+    return [selectedInst, selectedVar];
+  }
+  if (selectedInst && rolls[selectedInst]) {
+    const varNames = Object.keys(rolls[selectedInst]);
+    if (varNames.length > 0) {
+      return [selectedInst, selectedVar || varNames[0]];
+    }
+  }
+  for (const [instName, vars] of Object.entries(rolls)) {
+    if (selectedVar && rolls[instName][selectedVar]) {
+      return [instName, selectedVar];
+    }
+    const varNames = Object.keys(vars);
+    if (varNames.length > 0) {
+      return [instName, varNames[0]];
+    }
+  }
+  return ['', ''];
+}
 
 export function Composition() {
   const length = usePianoRollStore((state) => state.composition.steps.length);
   const addStep = usePianoRollStore((state) => state.addCompositionStep);
+  const rolls = usePianoRollStore((state) => state.rolls);
+  const [it, vr] = finalInstVar(rolls, '', '');
   return (
     <div className={styles.composition}>
-      <button onClick={() => addStep(0)}>Add step</button>
-      {
+      <button onClick={() => addStep(0)} disabled={!it || !vr}>Add step</button>
+      { it && vr &&
         Array.from({ length }).map(
           (_, idx) => <CompositionStep idx={idx} key={idx}/>
         )
@@ -93,28 +121,22 @@ function AddChangeDialog(props: AddChangeDialogProps) {
   const [selectedVar, setSelectedVar] = useState('');
   const [selectedType, setSelectedType] = useState<'play' | 'stop'>('play');
 
-  useEffect(() => {
-    if (selectedInst && !rolls[selectedInst]) {
-      setSelectedInst('');
-      setSelectedVar('');
-    } else if (selectedVar && (!selectedInst || !rolls[selectedInst][selectedVar])) {
-      setSelectedVar('');
-    }
-  }, [rolls, selectedInst, selectedVar]);
+  const [finalInst, finalVar] = finalInstVar(rolls, selectedInst, selectedVar);
 
   return (
     <div className={styles.addChangeDialog}>
-      <select value={selectedInst} onChange={(e) => setSelectedInst(e.target.value)}>
-        <option value="">-</option>
-        {instIds.map((id) => (
-          <option
-            key={id}
-            value={id}
-          >
-            {instances[id].name}
-          </option>
-        ))}
-      </select>
+      { finalInst &&
+        <select value={finalInst} onChange={(e) => setSelectedInst(e.target.value)}>
+          {instIds.map((id) => (
+            <option
+              key={id}
+              value={id}
+            >
+              {instances[id].name}
+            </option>
+          ))}
+        </select>
+      }
       <div>
         <div className={styles.choice}>
           <input type="radio" name="ChangeTypeChoice" value="play"
@@ -122,9 +144,11 @@ function AddChangeDialog(props: AddChangeDialogProps) {
             onChange={() => setSelectedType('play')}
           />
           Play
-          <select value={selectedVar} onChange={(e) => setSelectedVar(e.target.value)}>
-            <option value="">-</option>
-            { selectedInst && Object.keys(rolls[selectedInst]).map((v) => (
+          <select value={finalVar} onChange={(e) => {
+            console.log('Setting variation', e.target.value);
+            setSelectedVar(e.target.value);
+          }}>
+            { Object.keys(rolls[finalInst]).map((v) => (
               <option key={v} value={v}>
                 {v}
               </option>
@@ -140,11 +164,11 @@ function AddChangeDialog(props: AddChangeDialogProps) {
       </div>
       <div className={styles.buttons}>
         <button
-          disabled={!selectedInst || selectedType !== 'stop' && !selectedVar}
+          disabled={!finalInst || selectedType !== 'stop' && !finalVar}
           onClick={() => onChangeAdded(
             selectedType === 'play'
-              ? { type: 'play', instance: selectedInst, variation: selectedVar }
-              : { type: 'stop', instance: selectedInst }
+              ? { type: 'play', instance: finalInst, variation: finalVar }
+              : { type: 'stop', instance: finalInst }
           )}
         >OK</button>
         <button onClick={() => onChangeAdded(null)}>Cancel</button>
@@ -165,7 +189,6 @@ function StepChange(props: StepChangeProps) {
   const removeChange = usePianoRollStore((state) => state.removeCompositionStepChange);
   return (
     <div className={styles.change}>
-      <CloseButton onClick={() => removeChange(stepIdx, changeIdx)}/>
       <div>
         {
           change.type === 'play'
@@ -173,6 +196,7 @@ function StepChange(props: StepChangeProps) {
             : `Stop ${instances[change.instance].name}`
         }
       </div>
+      <CloseButton onClick={() => removeChange(stepIdx, changeIdx)}/>
     </div>
   );
 }

@@ -27,6 +27,9 @@ button:active {
 
 input, select {
   border: 1px solid;
-  /* border-radius: 0.2em; */
+}
+
+label {
+  font-size: 0.8em;
 }
 
