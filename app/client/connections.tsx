@@ -1,7 +1,6 @@
 'use client'
 
 import React from 'react';
-import styles from './connections.module.css';
 import { useComposerStore } from './state';
 
 export function ConnectionsLayer() {
@@ -10,14 +9,24 @@ export function ConnectionsLayer() {
   const instances = useComposerStore((state) => state.instances);
   const removeConnection = useComposerStore((state) => state.removeConnection);
 
+  const baseClassNames = [
+    'stroke-4',
+    'stroke-[#158]/50',
+    '[stroke-linecap:round]',
+  ];
+
   const lines: React.JSX.Element[] = [];
   for (const conn of connections) {
     const p1 = instances[conn.from].ports.out.coords;
     const p2 = instances[conn.to].ports.in.coords;
-    const classNames = [styles.connectionLine];
-    if (startedConnection?.pointer) {
-      classNames.push(styles.isConnecting);
-    }
+    const classNames = [
+      ...baseClassNames,
+      'hover:stroke-6',
+      'hover:stroke-[lightcoral]',
+      startedConnection?.pointer
+        ? 'pointer-events-none'
+        : 'pointer-events-auto',
+    ];
     lines.push((
       <line
         key={`conn-${conn.from}-${conn.to}`}
@@ -38,7 +47,8 @@ export function ConnectionsLayer() {
     const outPortCoords = instances[startedConnection.instanceId].ports.out.coords;
     if (outPortCoords) {
       lines.push((
-        <line key="started-connection" className={styles.connectionLineTmp}
+        <line key="started-connection"
+          className={baseClassNames.join(' ')}
           x1={outPortCoords.x} y1={outPortCoords.y}
           x2={pointerCoords.x} y2={pointerCoords.y}
         />
@@ -46,7 +56,7 @@ export function ConnectionsLayer() {
     }
   }
   return (
-    <svg className={styles['connections-layer']} width="100%" height="100%">
+    <svg className="block absolute inset-0 pointer-events-none" width="100%" height="100%">
       {lines}
     </svg>
   );

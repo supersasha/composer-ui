@@ -1,35 +1,36 @@
-:root {
-  box-sizing: border-box;
-}
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 
-*, ::before, ::after {
-  box-sizing: inherit;
-}
+@layer vase {
+  :root {
+    box-sizing: border-box;
+  }
 
-body {
-  background-color: #fefefe;
-  margin: 0;
-  font-family: Helvetica, Arial, sans-serif;
-}
+  *, ::before, ::after {
+    box-sizing: inherit;
+  }
 
-button {
-  background-color: #eda;
-  border: 1px solid #343;
-}
+  body {
+    background-color: #fefefe;
+    margin: 0;
+    font-family: Helvetica, Arial, sans-serif;
+  }
 
-button:hover {
-  background-color: #efe;
-}
+  button {
+    background-color: #eda;
+    border: 1px solid #343;
+  }
 
-button:active {
-  background-color: #cec;
-}
+  button:hover {
+    background-color: #efe;
+  }
 
-input, select {
-  border: 1px solid;
-}
+  button:active {
+    background-color: #cec;
+  }
 
-label {
-  font-size: 0.8em;
+  input, select {
+    border: 1px solid;
+  }
 }
-

@@ -6,10 +6,11 @@ export type IntegerInputProps = {
   max?: number;
   dflt?: number;
   onChange?: (val: number) => void;
+  className?: string;
 }
 
 export function IntegerInput(props: IntegerInputProps) {
-  const { id, min = -1000, max = 1000, dflt = 0, onChange } = props;
+  const { id, min = -1000, max = 1000, dflt = 0, onChange, className } = props;
 
   const [value, setValue] = useState(dflt.toString());
 
@@ -43,6 +44,7 @@ export function IntegerInput(props: IntegerInputProps) {
 
   return (
     <input
+      className={className}
       id={id}
       type="text"
       value={value}

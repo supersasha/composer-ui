@@ -1,6 +1,5 @@
 import { Knob } from './knob';
 import { useComposerStore } from './state';
-import styles from './instance-props.module.css';
 import { wsClient } from './ws-client';
 import { getInstr } from './instruments-db';
 
@@ -20,9 +19,9 @@ export function InstanceProperties(props: InstancePropertiesProps) {
     return null;
   }
   return (
-    <ul className={styles.knobsContainer}>
+    <ul className="flex flex-wrap m-0 p-2 justify-between">
       {inputs.map(([k, v]) => (
-        <li key={k} className={styles.knob}>
+        <li key={k} className="list-none">
           <Knob
             caption={`${k} [${v.rate}]`}
             min={v.min ?? 0}

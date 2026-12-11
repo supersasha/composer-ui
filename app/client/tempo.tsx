@@ -1,4 +1,3 @@
-import styles from './tempo.module.css';
 import { useId } from 'react';
 import { usePianoRollStore } from './piano-roll-store';
 import { IntegerInput } from './integer-input';
@@ -9,9 +8,10 @@ export function Tempo() {
   const setTempo = usePianoRollStore((state) => state.setTempo);
 
   return (
-    <div className={styles.tempo}>
-      <label htmlFor={id}>Tempo:</label>
+    <div className="flex items-center gap-1">
+      <label className="text-sm" htmlFor={id}>Tempo</label>
       <IntegerInput
+        className="w-8"
         id={id}
         min={10}
         max={360}
