@@ -8,7 +8,7 @@ export function Composition() {
   const length = usePianoRollStore((state) => state.composition.steps.length);
   const addStep = usePianoRollStore((state) => state.addCompositionStep);
   return (
-    <div>
+    <div className={styles.composition}>
       <button onClick={() => addStep(0)}>Add step</button>
       {
         Array.from({ length }).map(
@@ -45,32 +45,37 @@ function CompositionStep(props: CompositionStepProps) {
         <CloseButton onClick={() => removeStep(idx)}/>
       </div>
       <div className={styles.body}>
-        <div className={styles.cycles}>
-          <div>
-            <button onClick={() => setCycles(idx, step.cycles+1)}>+</button>
-          </div>
-          <div>
-            {step.cycles}
-          </div>
-          <div>
-            <button onClick={() => setCycles(idx, Math.max(1, step.cycles-1))}>&minus;</button>
-          </div>
+        <div className={styles.content}>
+          <div className={styles.cycles}>
+            <div>
+              <button onClick={() => setCycles(idx, step.cycles+1)}>+</button>
+            </div>
+            <div>
+              {step.cycles}
+            </div>
+            <div>
+              <button onClick={() => setCycles(idx, Math.max(1, step.cycles-1))}>&minus;</button>
+            </div>
 
+          </div>
+          <div className={styles.changes}>
+            {
+              step.changes.map((_, chIdx) =>
+                <StepChange stepIdx={idx} changeIdx={chIdx} key={chIdx}/>
+              )
+            }
+          </div>
         </div>
-        <div className={styles.changes}>
-          {
-            step.changes.map((_, chIdx) =>
-              <StepChange stepIdx={idx} changeIdx={chIdx} key={chIdx}/>
-            )
-          }
-        </div>
+        { !addingChange && 
+          <div className={styles.buttons}>
+            <button onClick={() => setAddingChange(true)}>Add change</button>
+            <button onClick={() => addStep(idx+1)}>Step below</button>
+          </div>
+        }
+        { addingChange &&
+          <AddChangeDialog onChangeAdded={handleChangeAdded}/>
+        }
       </div>
-      {
-        addingChange
-          ? <AddChangeDialog onChangeAdded={handleChangeAdded}/>
-          : <button onClick={() => setAddingChange(true)}>Add change</button>
-      }
-      <button onClick={() => addStep(idx+1)}>Add step below</button>
     </div>
   );
 }
@@ -94,12 +99,11 @@ function AddChangeDialog(props: AddChangeDialogProps) {
       setSelectedVar('');
     } else if (selectedVar && (!selectedInst || !rolls[selectedInst][selectedVar])) {
       setSelectedVar('');
-      console.log('Selected var reset');
     }
   }, [rolls, selectedInst, selectedVar]);
 
   return (
-    <div>
+    <div className={styles.addChangeDialog}>
       <select value={selectedInst} onChange={(e) => setSelectedInst(e.target.value)}>
         <option value="">-</option>
         {instIds.map((id) => (
@@ -112,7 +116,7 @@ function AddChangeDialog(props: AddChangeDialogProps) {
         ))}
       </select>
       <div>
-        <div>
+        <div className={styles.choice}>
           <input type="radio" name="ChangeTypeChoice" value="play"
             checked={selectedType === 'play'}
             onChange={() => setSelectedType('play')}
@@ -127,22 +131,24 @@ function AddChangeDialog(props: AddChangeDialogProps) {
             ))}
           </select>
         </div>
-        <div>
+        <div className={styles.choice}>
           <input type="radio" name="ChangeTypeChoice" value="stop"
             checked={selectedType === 'stop'}
             onChange={() => setSelectedType('stop')}
           />Stop
         </div>
       </div>
-      <button
-        disabled={!selectedInst || selectedType !== 'stop' && !selectedVar}
-        onClick={() => onChangeAdded(
-          selectedType === 'play'
-            ? { type: 'play', instance: selectedInst, variation: selectedVar }
-            : { type: 'stop', instance: selectedInst }
-        )}
-      >OK</button>
-      <button onClick={() => onChangeAdded(null)}>Cancel</button>
+      <div className={styles.buttons}>
+        <button
+          disabled={!selectedInst || selectedType !== 'stop' && !selectedVar}
+          onClick={() => onChangeAdded(
+            selectedType === 'play'
+              ? { type: 'play', instance: selectedInst, variation: selectedVar }
+              : { type: 'stop', instance: selectedInst }
+          )}
+        >OK</button>
+        <button onClick={() => onChangeAdded(null)}>Cancel</button>
+      </div>
     </div>
   );
 }

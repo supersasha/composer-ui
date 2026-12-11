@@ -1,9 +1,10 @@
-import { ChangeEvent, useId, useState } from 'react'
+import { ChangeEvent, useEffect, useId, useState } from 'react'
 import { useComposerStore } from './state';
 import { usePianoRollStore } from './piano-roll-store';
 import { IntegerInput } from './integer-input';
 import { Message } from './modal';
 import styles from './var-panel.module.css';
+import { getInstr } from './instruments-db';
 
 export function VariationsPanel() {
   const instances = useComposerStore((state) => state.instances);
@@ -20,9 +21,18 @@ export function VariationsPanel() {
   const rolls = usePianoRollStore((state) => state.rolls);
   const addVariation = usePianoRollStore((state) => state.addVariation);
 
-  function handleInstChange(val: string) {
-    setActiveInstanceId(val);
-    setActiveVariation('');
+  const instanceItems = Object.values(instances)
+    .filter(({ instr }) => !getInstr(instr).alwaysOn)
+    .map(({ id, name }) => ({ key: id, value: name }));
+
+  useEffect(() => {
+    if (!activeInstanceId && instanceItems.length) {
+      setActiveInstanceId(instanceItems[0].value);
+    }
+  }, []);
+
+  function handleInstChange(instId: string) {
+    setActiveInstanceId(instId);
   }
 
   function handleVarChange(val: string) {
@@ -44,25 +54,30 @@ export function VariationsPanel() {
     }
   }
 
+  const variationItems = Object.keys(rolls[activeInstanceId] ?? {})
+    .map((name) => ({ key: name, value: name }));
+
   return (
     <div className={styles.container}>
-      <Select
-        label="Instance:"
-        value={activeInstanceId}
-        items={Object.values(instances).map(({ id, name }) => ({ key: id, value: name }))}
-        onChange={handleInstChange}
-      />
-
-      <Select
-        label="Variation:"
-        value={activeVariation}
-        items={Object.keys(rolls[activeInstanceId] ?? []).map((name) => ({ key: name, value: name }))}
-        onChange={handleVarChange}
-      />
-
-      { activeInstanceId && !addingVar &&
-        <button onClick={() => setAddingVar(true)}>Add variation</button>
+      { instanceItems.length > 0
+        ? <Select
+          label="Instance:"
+          value={activeInstanceId}
+          items={instanceItems}
+          onChange={handleInstChange}
+        />
+        : "No suitable instance"
       }
+
+      { variationItems.length > 0 &&
+        <Select
+          label="Variation:"
+          value={activeVariation}
+          items={variationItems}
+          onChange={handleVarChange}
+        />
+      }
+
       { addingVar &&
         <AddVariation onDone={handleAddVariationDone}/>
       }
@@ -75,6 +90,9 @@ export function VariationsPanel() {
           variation={activeVariation}
           onVariationRemoved={() => setActiveVariation('')}
         />
+      }
+      { activeInstanceId && !addingVar &&
+        <button className={styles.addVarBtn} onClick={() => setAddingVar(true)}>Add variation</button>
       }
     </div>
   );
@@ -100,7 +118,6 @@ function VariationDisplay(props: VariationDisplayProps) {
 
   return (
     <div className={styles.variationDisplay}>
-      <h2>{variation}</h2>
       <label htmlFor={id}>Bars:</label>
       <IntegerInput
         id={id}
@@ -147,9 +164,8 @@ function AddVariation(props: AddVariationProps) {
 
   return (
     <div className={styles.addVariation}>
-      <h2>New variation</h2>
       <label htmlFor={nameId}>Name:</label>
-      <input id={nameId} type="text" onChange={handleNameChange}/>
+      <input id={nameId} type="text" onChange={handleNameChange} size={1}/>
 
       <label htmlFor={barsId}>Bars:</label>
       <IntegerInput
@@ -159,7 +175,7 @@ function AddVariation(props: AddVariationProps) {
         dflt={bars}
         onChange={handleBarsChange}
       />
-      <div>
+      <div className={styles.addVarOkCancel}>
         <button onClick={() => onDone({ result: 'ok', name, bars })}>Done</button>
         <button onClick={() => onDone({ result: 'cancelled' })}>Cancel</button>
       </div>
@@ -181,7 +197,7 @@ function Select(props: SelectProps) {
     <div className={styles.select}>
       <label htmlFor={id}>{label}</label>
       <select id={id} value={value} onChange={(e) => onChange?.(e.target.value)}>
-        <option value="">Not selected</option>
+        <option value="" disabled hidden></option>
         {items.map(({ key, value }) => (
           <option value={key} key={key}>
             {value}

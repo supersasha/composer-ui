@@ -1,5 +1,6 @@
 .container {
   padding: 0.5em;
+  min-width: 10em;
 }
 
 .container > * + * {
@@ -10,22 +11,27 @@
   display: block;
 }
 
-.container select {
+.container select,
+.container button,
+.container input
+{
   display: block;
+  width: 100%;
 }
 
-.variationDisplay h2 {
-  font-size: 1.0em;
+.variationDisplay > * + * {
+  margin-top: 0.5em;
 }
 
-.variationDisplay input {
-  width: 5em;
+.addVarBtn {
+  margin-top: 2em;
 }
 
-.addVariation input {
-  width: 8em;
+.addVarOkCancel {
+  display: flex;
+  margin-top: 0.5em;
 }
 
-.addVariation h2 {
-  font-size: 1.0em;
+.addVarOkCancel > * + * {
+  margin-left: 0.5em;
 }

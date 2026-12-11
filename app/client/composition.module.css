@@ -1,7 +1,15 @@
+.composition {
+  overflow-y: auto;
+  height: 100%;
+}
+
+.composition > * + * {
+  margin-top: 0.5em;
+}
+
 .step {
   background-color: #aba;
-  border: 2px solid white;
-  border-radius: 0.2em;
+  border: 1px solid white;
 }
 
 .change {
@@ -10,8 +18,20 @@
 }
 
 .step .body {
+  padding: 0.5em;
+}
+
+.step .content {
   display: flex;
 }
+
+/*
+.step .buttons {
+  display: flex;
+  margin-top: 1em;
+  justify-content: space-between;
+}
+*/
 
 .step .cycles {
   display: flex;
@@ -26,4 +46,38 @@
 .step .header {
   display: flex;
   flex-direction: row-reverse;
+}
+
+.step .body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5em;
+}
+
+.addChangeDialog {
+  margin-top: 1em;
+}
+
+.addChangeDialog > * + * {
+  margin-top: 0.5em;
+}
+
+.addChangeDialog > select {
+  width: 100%;
+}
+
+.addChangeDialog input[type="radio"] {
+  margin: 0;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 0.2em;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5em;
 }

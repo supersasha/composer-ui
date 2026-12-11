@@ -23,11 +23,11 @@ export function Message(props: MessageProps) {
   const { message, close } = props;
   return (
     <Modal>
-      <div style={{ backgroundColor: 'gray'}}>
+      <div className={styles.message}>
         {message}
       </div>
       <div>
-        <button onClick={close}>OK</button>
+        <button className={styles.okButton} onClick={close}>OK</button>
       </div>
     </Modal>
   );

@@ -48,6 +48,7 @@ export function IntegerInput(props: IntegerInputProps) {
       value={value}
       onChange={handleChange}
       onBlur={handleBlur}
+      size={1}
     />
   );
 }

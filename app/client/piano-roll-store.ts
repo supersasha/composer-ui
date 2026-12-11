@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { mutative } from 'zustand-mutative';
 import { Note } from './note-track-ops';
 import { useComposerStore } from './state';
+import { getInstr } from './instruments-db';
 
 export type Settings = {
   tempo: number;
@@ -115,6 +116,10 @@ export const usePianoRollStore = create<State & Actions>()(
       setActiveInstanceId: (instanceId) =>
         set((state) => {
           state.activeInstanceId = instanceId;
+          if (instanceId) {
+            const vars = Object.keys(state.rolls[instanceId] ?? {});
+            state.activeVariation = vars.length > 0 ? vars[0] : '';
+          }
         }),
 
       setActiveVariation: (variation) =>
@@ -188,6 +193,14 @@ useComposerStore.subscribe(
     for (const instId of Object.keys(prState.rolls)) {
       if (!instances[instId]) {
         prState.removeInstance(instId);
+      }
+    }
+    if (!instances[prState.activeInstanceId]) {
+      prState.removeInstance(prState.activeInstanceId);
+      for (const inst of Object.values(instances)) {
+        if (!getInstr(inst.instr).alwaysOn) {
+          prState.setActiveInstanceId(inst.id);
+        }
       }
     }
     for (const step of prState.composition.steps) {
