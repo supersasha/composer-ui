@@ -3,7 +3,6 @@ import { useComposerStore } from './state';
 import { usePianoRollStore } from './piano-roll-store';
 import { IntegerInput } from './integer-input';
 import { Message } from './modal';
-import styles from './var-panel.module.css';
 import { getInstr } from './instruments-db';
 
 export function VariationsPanel() {
@@ -58,7 +57,11 @@ export function VariationsPanel() {
     .map((name) => ({ key: name, value: name }));
 
   return (
-    <div className={styles.container}>
+    <div className="flex flex-col gap-2 p-2 min-w-40
+      [&_label,&_select,&_button,&_input]:block
+      [&_select,&_button,&_input]:w-full
+      "
+    >
       { instanceItems.length > 0
         ? <Select
           label="Instance:"
@@ -92,7 +95,7 @@ export function VariationsPanel() {
         />
       }
       { activeInstanceId && !addingVar &&
-        <button className={styles.addVarBtn} onClick={() => setAddingVar(true)}>Add variation</button>
+        <button className="mt-8" onClick={() => setAddingVar(true)}>Add variation</button>
       }
     </div>
   );
@@ -117,7 +120,7 @@ function VariationDisplay(props: VariationDisplayProps) {
   }
 
   return (
-    <div className={styles.variationDisplay}>
+    <div className="flex flex-col gap-2">
       <label htmlFor={id}>Bars:</label>
       <IntegerInput
         id={id}
@@ -163,7 +166,7 @@ function AddVariation(props: AddVariationProps) {
   }
 
   return (
-    <div className={styles.addVariation}>
+    <div>
       <label htmlFor={nameId}>Name:</label>
       <input id={nameId} type="text" onChange={handleNameChange} size={1}/>
 
@@ -175,7 +178,7 @@ function AddVariation(props: AddVariationProps) {
         dflt={bars}
         onChange={handleBarsChange}
       />
-      <div className={styles.addVarOkCancel}>
+      <div className="flex gap-2 mt-2">
         <button onClick={() => onDone({ result: 'ok', name, bars })}>Done</button>
         <button onClick={() => onDone({ result: 'cancelled' })}>Cancel</button>
       </div>
@@ -194,7 +197,7 @@ function Select(props: SelectProps) {
   const id = useId();
   const { value, items = [], onChange, label } = props;
   return (
-    <div className={styles.select}>
+    <div>
       <label htmlFor={id}>{label}</label>
       <select id={id} value={value} onChange={(e) => onChange?.(e.target.value)}>
         <option value="" disabled hidden></option>

@@ -1,7 +1,6 @@
 'use client'
 
 import { useDroppable } from '@dnd-kit/react';
-import styles from './scheme.module.css';
 import { Instance } from './instance';
 import { InstanceState, useComposerStore } from './state';
 import { ConnectionsLayer } from './connections';
@@ -41,7 +40,7 @@ export function Scheme({ id, dropped }: { id: string, dropped: Record<string, In
   }
 
   return (
-    <div className={styles.scheme} ref={ref} onPointerMove={handlePointerMove}>
+    <div className="relative w-full h-full" ref={ref} onPointerMove={handlePointerMove}>
       <InstanceLayer id={id}>
         {Object.values(dropped).map((props) => {
           return <Instance {...props} key={props.id}/>;
@@ -56,7 +55,7 @@ function InstanceLayer({ id, children }: { id: string; children?: React.ReactNod
   const { ref } = useDroppable({ id });
   const cancelConnection = useComposerStore((state) => state.cancelConnection);
   return (
-    <div className={styles['instance-layer']} ref={ref} onClick={cancelConnection}>
+    <div className="absolute inset-0 bg-amber-50" ref={ref} onClick={cancelConnection}>
       {children}
     </div>
   );

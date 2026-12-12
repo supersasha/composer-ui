@@ -1,6 +1,4 @@
 import { createContext, MouseEvent, PropsWithChildren, useContext, useState } from 'react';
-import styles from './simple-nav.module.css';
-
 export type SimpleNavProps = {
   className?: string;
   defaultValue: string;
@@ -36,9 +34,9 @@ export function NavItemLink(props: PropsWithChildren<NavItemLinkProps>) {
     e.preventDefault();
     setActiveItem(value);
   }
-  const classes = [styles.nav];
+  const classes = ["px-4 uppercase no-underline text-[#def] hover:bg-[#678]"];
   if (activeItem === value) {
-    classes.push(styles.selected);
+    classes.push("bg-[#456]");
   }
   return (
     <a href="/" onClick={handleClick} className={classes.join(' ')}>{children}</a>

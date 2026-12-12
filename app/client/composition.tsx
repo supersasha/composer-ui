@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { CloseButton } from './close-button';
 import styles from './composition.module.css'
 import { CompositionChange, usePianoRollStore, Variation } from './piano-roll-store';

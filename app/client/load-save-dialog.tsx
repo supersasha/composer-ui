@@ -1,4 +1,3 @@
-import styles from './load-save-dialog.module.css';
 import { useEffect, useId, useState } from 'react';
 import { Modal } from './modal';
 import { CloseButton } from './close-button';
@@ -24,20 +23,23 @@ export function LoadSaveDialog(props: LoadSaveDialogProps) {
 
   return (
     <Modal>
-      <div className={styles.container}>
+      <div className="min-w-80 [&>*+*]:mt-2">
         <div>
-          <CloseButton className={styles.close} onClick={() => onDone?.(null)}/>
+          <CloseButton className="ml-auto [&_svg_line]:stroke-black" onClick={() => onDone?.(null)}/>
         </div>
         { mode === 'save' && (
           <div>
-            <label htmlFor={id}>Select name</label>
-            <input type="text" value={name} onChange={(e) => setName(e.target.value) }/>
+            <div className="grid grid-cols-[auto_1fr] gap-2">
+              <label htmlFor={id}>Select name</label>
+              <input type="text" value={name} onChange={(e) => setName(e.target.value) }/>
+            </div>
             <div>
               Already exist:
             </div>
           </div>
         ) }
         <select
+          className="block w-full"
           value={ name === value ? value : '' }
           onChange={(e) => {
             setName(e.target.value);
@@ -49,7 +51,7 @@ export function LoadSaveDialog(props: LoadSaveDialogProps) {
           {choices.map((v) => <option value={v} key={v}>{v}</option>)}
         </select>
         <button onClick={() => onDone?.(name)} disabled={!name}>OK</button>
-        <button onClick={() => onDone?.(null)}>Cancel</button>
+        <button className="ml-2" onClick={() => onDone?.(null)}>Cancel</button>
       </div>
     </Modal>
   );
