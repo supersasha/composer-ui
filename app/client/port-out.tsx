@@ -1,5 +1,4 @@
 import { ComponentPropsWithRef } from "react";
-import styles from './instance.module.css';
 import { useComposerStore } from "./state";
 
 export type PortOutProps = ComponentPropsWithRef<'div'> & {
@@ -11,7 +10,14 @@ export function PortOut({ ref, instanceId }: PortOutProps) {
   const connectionInstanceId = useComposerStore((state) => state.startedConnection?.instanceId);
   return (
     <div
-      className={`${styles.ring} ${styles.output}`}
+      className="col-start-2 row-start-1
+        w-[0.6em] h-[0.6em]
+        border-2 border-[beige]
+        rounded-[0.3em]
+        my-[0.2em] mx-auto
+        bg-black
+        hover:border-[royalblue]
+      "
       ref={ref}
       onClick={(event) => {
         event.stopPropagation();

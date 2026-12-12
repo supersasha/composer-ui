@@ -1,11 +1,11 @@
 import { useDraggable } from '@dnd-kit/react';
-import styles from './instance.module.css';
 import { InstanceState, useComposerStore } from './state';
 import { useEffect, useRef } from 'react';
 import { PortIn } from './port-in';
 import { PortOut } from './port-out';
 import { CloseButton } from './close-button';
 import { getInstr } from './instruments-db';
+import { cn } from './utils';
 
 export function Instance({ id, name, x, y }: InstanceState) {
   const { ref } = useDraggable({ id });
@@ -43,24 +43,26 @@ export function Instance({ id, name, x, y }: InstanceState) {
     setSelectedInstance(id);
   }
 
-  const classes = [styles.instance];
-  if (isSelected) {
-    classes.push(styles.selected);
-  }
-
   return (
     <div
-      className={classes.join(' ')}
+      className={cn(
+        'absolute block w-24 cursor-pointer',
+        '[user-select:none] text-center',
+        'bg-[goldenrod] text-[beige]',
+        {
+          'bg-[#eb2] text-[#555]': isSelected
+        }
+      )}
       style={{ left: x, top: y }}
       ref={ref}
       onClick={handleClick}
     >
-      <div className={styles.ports}>
-        <CloseButton className={styles.close} onClick={() => removeInstance(id)}/>
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center">
+        <CloseButton className="col-start-3 justify-self-end" onClick={() => removeInstance(id)}/>
         {hasAudioInputs && <PortIn ref={inPortRef} instanceId={id}/>}
       </div>
-      <div className={styles.title}>{name}</div>
-      <div className={styles.ports}>
+      <div>{name}</div>
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center">
         {hasAudioOutputs && <PortOut ref={outPortRef} instanceId={id}/>}
       </div>
     </div>
