@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import styles from './knob.module.css';
 
 export type KnobProps = {
   val: number;
@@ -24,7 +23,7 @@ export function Knob(props: KnobProps) {
   const angle = (1-rval)*(5/4*pi) + (rval)*(-1/4*pi);
 
   return (
-    <svg className={styles.knob} viewBox="-100 -150 200 250"
+    <svg className="block w-16 h-20 stroke-[#def] stroke-2 [fill-opacity:0]" viewBox="-100 -150 200 250"
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId);
         setPtr({ val0: rval, y0: e.clientY });
@@ -77,8 +76,30 @@ export function Knob(props: KnobProps) {
         />
         <circle cx={0} cy={0} r={ri} strokeWidth={8}/>
       </g>
-      <text x="0" y="0">{val.toPrecision(3)}</text>
-      <text x="0" y="-125" className={styles.caption}>{caption}</text>
+      <text
+        className={textStyle(36)}
+        x="0" y="0"
+      >
+        {val.toPrecision(3)}
+      </text>
+      <text
+        className={textStyle(24)}
+        x="0" y="-125"
+      >
+        {caption}
+      </text>
     </svg>
   );
+}
+
+function textStyle(size: number) {
+  return `
+    [font:${size}px_sans-serif]
+    [fill-opacity:1]
+    stroke-none
+    fill-[#def]
+    select-none
+    [text-anchor:middle]
+    [dominant-baseline:central]
+  `;
 }

@@ -1,5 +1,4 @@
 import { PointerEvent, useState } from 'react';
-import styles from './piano-roll.module.css';
 import { usePianoRollStore } from './piano-roll-store';
 import { NoteTrackOps } from './note-track-ops';
 
@@ -9,7 +8,9 @@ export type KeyProps = {
 
 export function PianoRoll() {
   return (
-    <div className={styles.pianoRoll}>
+    // align-items: flex-start; - Ключевое свойство:
+    // отменяет сжатие высоты до видимой области
+    <div className="flex w-full h-full overflow-y-auto items-start">
       <PianoKeys/>
       <NoteTracks/>
     </div>
@@ -22,7 +23,7 @@ export function PianoKeys() {
     !!state.activeInstanceId && !!state.activeVariation
   );
   return (
-    active && <div className={styles.keys}>
+    active && <div>
       { Array.from({ length: highestMidiKey - lowestMidiKey + 1 }, (_, i) => highestMidiKey - i)
              .map((k) => isBlackKey(k)
                 ? <BlackKey key={k} midiKey={k}/>
@@ -36,14 +37,22 @@ export function PianoKeys() {
 export function BlackKey(props: KeyProps) {
   const { midiKey: midi } = props;
   return (
-    <div className={[styles.key, styles.blackKey].join(' ')}>{noteName(midi)}</div>
+    <div
+      className="w-16 h-6 bg-black text-gray-500"
+    >
+      {noteName(midi)}
+    </div>
   );
 }
 
 export function WhiteKey(props: KeyProps) {
   const { midiKey: midi } = props;
   return (
-    <div className={[styles.key, styles.whiteKey].join(' ')}>{noteName(midi)}</div>
+    <div
+      className="w-16 h-6 bg-white text-gray-500 border border-solid border-gray-100"
+    >
+      {noteName(midi)}
+    </div>
   );
 }
 
@@ -53,7 +62,7 @@ export function NoteTracks() {
     background: noteTrackBackground(settings.beatsPerBar, settings.pixelsPerBeat),
   };
   return (
-    <div className={styles.noteTracks} style={style}>
+    <div className="w-full overflow-x-auto" style={style}>
       {
         Array
         .from(
@@ -132,7 +141,7 @@ export function NoteTrack(props: KeyProps) {
   }
   return (
     <div
-      className={styles.noteTrack}
+      className="relative h-6 [border-bottom:1px_solid_#ddd]"
       style={style}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -164,7 +173,10 @@ export type NoteProps = {
 
 export function Note(props: NoteProps) {
   return (
-    <div className={styles.note} style={props}></div>
+    <div
+      className="absolute h-full bg-green-700 border border-dotted border-green-50"
+      style={props}
+    />
   );
 }
 
