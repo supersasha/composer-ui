@@ -53,7 +53,7 @@ export class CsoundManager extends EventEmitter {
           $start: vr.notes.map((n) => n.start),
           $dur: vr.notes.map((n) => n.len),
           $note: vr.notes.map((n) => n.midiKey),
-          $vel: 1, // TODO
+          $vel: vr.notes.map((_) => 1), // TODO
         };
         comp.addVariation(vr.name, vr.inst, { bars });
       }

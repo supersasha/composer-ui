@@ -57,7 +57,7 @@ export function VariationsBuilder() {
     }
     const resp = await fetch(`/server/api/composition/${name}`);
     const json = await resp.json();
-    useComposerStore.setState(json.composer);
+    useComposerStore.setState({ ...json.composer, csoundStatus: composer.csoundStatus });
     usePianoRollStore.setState(json.pianoRoll);
   }
 
