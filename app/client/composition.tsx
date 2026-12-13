@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { CloseButton } from './close-button';
-import styles from './composition.module.css'
 import { CompositionChange, usePianoRollStore, Variation } from './piano-roll-store';
 import { useComposerStore } from './state';
 
@@ -36,7 +35,7 @@ export function Composition() {
   const rolls = usePianoRollStore((state) => state.rolls);
   const [it, vr] = finalInstVar(rolls, '', '');
   return (
-    <div className={styles.composition}>
+    <div className="flex flex-col gap-2 overflow-y-auto h-full">
       <button onClick={() => addStep(0)} disabled={!it || !vr}>Add step</button>
       { it && vr &&
         Array.from({ length }).map(
@@ -68,13 +67,13 @@ function CompositionStep(props: CompositionStepProps) {
   }
 
   return (
-    <div className={styles.step}>
-      <div className={styles.header}>
+    <div className="bg-[#aba] border border-white">
+      <div className="flex flex-row-reverse">
         <CloseButton onClick={() => removeStep(idx)}/>
       </div>
-      <div className={styles.body}>
-        <div className={styles.content}>
-          <div className={styles.cycles}>
+      <div className="p-2">
+        <div className="flex">
+          <div className="flex flex-col items-center">
             <div>
               <button onClick={() => setCycles(idx, step.cycles+1)}>+</button>
             </div>
@@ -86,7 +85,7 @@ function CompositionStep(props: CompositionStepProps) {
             </div>
 
           </div>
-          <div className={styles.changes}>
+          <div className="grid gap-2 px-4">
             {
               step.changes.map((_, chIdx) =>
                 <StepChange stepIdx={idx} changeIdx={chIdx} key={chIdx}/>
@@ -94,8 +93,8 @@ function CompositionStep(props: CompositionStepProps) {
             }
           </div>
         </div>
-        { !addingChange && 
-          <div className={styles.buttons}>
+        { !addingChange &&
+          <div className="grid grid-cols-2 gap-2 mt-4">
             <button onClick={() => setAddingChange(true)}>Add change</button>
             <button onClick={() => addStep(idx+1)}>Step below</button>
           </div>
@@ -124,9 +123,9 @@ function AddChangeDialog(props: AddChangeDialogProps) {
   const [finalInst, finalVar] = finalInstVar(rolls, selectedInst, selectedVar);
 
   return (
-    <div className={styles.addChangeDialog}>
+    <div className="mt-4 flex flex-col gap-2">
       { finalInst &&
-        <select value={finalInst} onChange={(e) => setSelectedInst(e.target.value)}>
+        <select className="w-full" value={finalInst} onChange={(e) => setSelectedInst(e.target.value)}>
           {instIds.map((id) => (
             <option
               key={id}
@@ -138,8 +137,8 @@ function AddChangeDialog(props: AddChangeDialogProps) {
         </select>
       }
       <div>
-        <div className={styles.choice}>
-          <input type="radio" name="ChangeTypeChoice" value="play"
+        <div className="grid grid-cols-[auto_auto_1fr] gap-1">
+          <input className="m-0" type="radio" name="ChangeTypeChoice" value="play"
             checked={selectedType === 'play'}
             onChange={() => setSelectedType('play')}
           />
@@ -155,14 +154,14 @@ function AddChangeDialog(props: AddChangeDialogProps) {
             ))}
           </select>
         </div>
-        <div className={styles.choice}>
-          <input type="radio" name="ChangeTypeChoice" value="stop"
+        <div className="grid grid-cols-[auto_auto_1fr] gap-1">
+          <input className="m-0" type="radio" name="ChangeTypeChoice" value="stop"
             checked={selectedType === 'stop'}
             onChange={() => setSelectedType('stop')}
           />Stop
         </div>
       </div>
-      <div className={styles.buttons}>
+      <div className="grid grid-cols-2 gap-2">
         <button
           disabled={!finalInst || selectedType !== 'stop' && !finalVar}
           onClick={() => onChangeAdded(
@@ -188,7 +187,7 @@ function StepChange(props: StepChangeProps) {
   const instances = useComposerStore((state) => state.instances);
   const removeChange = usePianoRollStore((state) => state.removeCompositionStepChange);
   return (
-    <div className={styles.change}>
+    <div className="grid grid-cols-[auto_auto] gap-2 items-center bg-[#cdc] px-2">
       <div>
         {
           change.type === 'play'

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { cn } from './utils';
 
 export type KnobProps = {
   val: number;
@@ -77,13 +78,13 @@ export function Knob(props: KnobProps) {
         <circle cx={0} cy={0} r={ri} strokeWidth={8}/>
       </g>
       <text
-        className={textStyle(36)}
+        className={cn(textStyle(), 'text-[36px]')}
         x="0" y="0"
       >
         {val.toPrecision(3)}
       </text>
       <text
-        className={textStyle(24)}
+        className={cn(textStyle(), 'text-[24px]')}
         x="0" y="-125"
       >
         {caption}
@@ -92,9 +93,9 @@ export function Knob(props: KnobProps) {
   );
 }
 
-function textStyle(size: number) {
+function textStyle() {
   return `
-    [font:${size}px_sans-serif]
+    font-sans
     [fill-opacity:1]
     stroke-none
     fill-[#def]
