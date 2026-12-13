@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# persinal
+/compositions
+/tmp.csd
+/app/THOUGHTS.md
+/app/TODO.md
+/app/csound/GUIDE_CHECKLIST.md
