@@ -507,6 +507,34 @@
     },
     "alwaysOn": true
   },
+  "Tanh": {
+    "name": "Tanh",
+    "inputs": {
+      "gain": {
+        "rate": "k",
+        "init": 1,
+        "min": 0.5,
+        "max": 3
+      },
+      "L": {
+        "rate": "a",
+        "init": 0
+      },
+      "R": {
+        "rate": "a",
+        "init": 0
+      }
+    },
+    "outputs": {
+      "L": {
+        "rate": "a"
+      },
+      "R": {
+        "rate": "a"
+      }
+    },
+    "alwaysOn": true
+  },
   "MasterOut": {
     "name": "MasterOut",
     "inputs": {
