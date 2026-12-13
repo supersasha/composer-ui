@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Composition } from './composition';
 import { LoadSaveDialog } from './load-save-dialog';
 import { PianoRoll } from './piano-roll';
-import styles from './screen.module.css';
 import { StartButton } from './start-button';
 import { Tempo } from './tempo';
 import { TrackZoom } from './track-zoom';
@@ -63,7 +62,7 @@ export function VariationsBuilder() {
 
   return (
     <>
-      <header className={styles.header}>
+      <header className="flex gap-4 row-2 col-span-full p-2 bg-[#8eba8c] border-b-4 border-b-[#543]">
         <StartButton/>
         <Tempo/>
         <TrackZoom/>
@@ -82,13 +81,49 @@ export function VariationsBuilder() {
             onDone={(val) => handleReadyToLoad(val)}
           ></LoadSaveDialog>}
       </header>
-      <aside className={styles.left}>
+      {
+          /*
+.header {
+  display: flex;
+  grid-row: header;
+  grid-column: left / span 3;
+  padding: 0.5em 0.5em;
+  background-color: #8eba8c;
+  border-bottom: 4px solid #543;
+}
+
+.header > * + * {
+  margin-left: 1em;
+}
+
+.left {
+  grid-row: main;
+  grid-column: left;
+  background-color: #e5d0a8;
+}
+
+.right {
+  grid-row: main;
+  grid-column: right;
+  background-color: #345;
+  padding: 0.5em;
+}
+
+.main {
+  grid-row: main;
+  grid-column: main;
+  width: 100%;
+  height: 100%;
+}
+        */
+      }
+      <aside className="row-3 col-1 bg-[#e5d0a8]">
         <VariationsPanel/>
       </aside>
-      <main className={styles.main}>
+      <main className="row-3 col-2 w-full h-full">
         <PianoRoll/>
       </main>
-      <aside className={styles.right}>
+      <aside className="row-3 col-3 bg-[#345] p-2">
         <Composition/>
       </aside>
     </>

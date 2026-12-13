@@ -3,12 +3,19 @@
 import { NavItem, NavItemLink, SimpleNav } from "./simple-nav";
 import { SynthBuilder } from "./synth-builder";
 import { VariationsBuilder } from "./var-builder";
-import styles from './screen.module.css';
 
 export function Screen() {
   return (
-    <SimpleNav className={styles.screenContainer} defaultValue="synth-builder">
-      <nav className={styles.screenNav}>
+    <SimpleNav
+      className="
+        grid
+        grid-cols-[auto_minmax(0,3fr)_1fr]
+        grid-rows-[auto_auto_minmax(0,1fr)]
+        h-screen
+      "
+      defaultValue="synth-builder"
+    >
+      <nav className="row-start-1 col-span-full p-1 bg-[#234]">
         <NavItemLink value="synth-builder">Synth</NavItemLink>
         <NavItemLink value="variations">Variations</NavItemLink>
       </nav>

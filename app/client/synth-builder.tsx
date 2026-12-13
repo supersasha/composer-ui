@@ -1,6 +1,5 @@
 'use client'
 
-import styles from './screen.module.css';
 import { Instruments } from './instruments';
 import { Scheme } from './scheme';
 import { DragDropProvider } from '@dnd-kit/react';
@@ -41,18 +40,18 @@ export function SynthBuilder() {
         }}
       >
         <>
-          <header className={styles.header}>
+          <header className="flex gap-4 row-2 col-span-full p-2 bg-[#8eba8c] border-b-4 border-b-[#543]">
             <StartButton/>
             <MidiSelect id="MidiSelect"/>
             <CSoundStatus/>
           </header>
-          <aside className={styles.left}>
+          <aside className="row-3 col-1 bg-[#e5d0a8]">
             <Instruments />
           </aside>
-          <main className={styles.main}>
+          <main className="row-3 col-2 w-full h-full">
             <Scheme id="scheme" dropped={dropped}/>
           </main>
-          <aside className={styles.right}>
+          <aside className="row-3 col-3 bg-[#345] p-2">
             {selectedInstance ? <InstanceProperties id={selectedInstance}/> : undefined}
           </aside>
         </>
