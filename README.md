@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# composer-ui
 
-## Getting Started
+The `composer-ui` is a simple DAW-like application with an original conception.
+It is in fact a browser-based desktop application backed with [Csound](https://csound.com/).
+
+With the `composer-ui` one can create simple musical compositions.
+
+The user first creates a synthesizer scheme from the available instruments and effects
+by instantiating them by dragging-and-dropping from the left panel
+to the central field of the `SYNTH` tab and then linking the instances
+into a scheme.
+
+When the instrument is instantiated, the user can add one or more variations
+for each instance on the `VARIATIONS` tab. A variation is a sequence of notes
+or chords on the piano-roll.
+
+Finally, the user can organize variations into composition (the right panel
+of the `VARIATIONS` tab). The composition consists of steps each of which
+is a set of changes to the previous step.
+
+A change is either instruction to play (or switch) a variation of an instrument
+instance or stop playing a variation started on a previous step.
+
+When composition is ready, play it with the `Start` button (requires the `csound`
+to be installed on the system). Stop it with
+the same button.
 
 First, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see
+the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Screenshots
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### SYNTH tab
 
-## Learn More
+![SYNTH tab](./assets/synth.png)
 
-To learn more about Next.js, take a look at the following resources:
+### VARIATIONS tab
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+![VARIATIONS tab](./assets/variations.png)
