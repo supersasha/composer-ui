@@ -8,6 +8,7 @@ import { TrackZoom } from './track-zoom';
 import { VariationsPanel } from './var-panel';
 import { useComposerStore } from './state';
 import { usePianoRollStore } from './piano-roll-store';
+import { Accordion, AccordionItem } from './accordion';
 
 export function VariationsBuilder() {
   const [comps, setComps] = useState<string[] | null>(null);
@@ -81,44 +82,15 @@ export function VariationsBuilder() {
             onDone={(val) => handleReadyToLoad(val)}
           ></LoadSaveDialog>}
       </header>
-      {
-          /*
-.header {
-  display: flex;
-  grid-row: header;
-  grid-column: left / span 3;
-  padding: 0.5em 0.5em;
-  background-color: #8eba8c;
-  border-bottom: 4px solid #543;
-}
-
-.header > * + * {
-  margin-left: 1em;
-}
-
-.left {
-  grid-row: main;
-  grid-column: left;
-  background-color: #e5d0a8;
-}
-
-.right {
-  grid-row: main;
-  grid-column: right;
-  background-color: #345;
-  padding: 0.5em;
-}
-
-.main {
-  grid-row: main;
-  grid-column: main;
-  width: 100%;
-  height: 100%;
-}
-        */
-      }
-      <aside className="row-3 col-1 bg-[#e5d0a8]">
-        <VariationsPanel/>
+      <aside className="row-3 col-1 bg-[#e5d0a8] min-w-40">
+        <Accordion>
+          <AccordionItem caption='Create variations'>
+            <VariationsPanel/>
+          </AccordionItem>
+          <AccordionItem caption='Item2'>
+            Content of item2
+          </AccordionItem>
+        </Accordion>
       </aside>
       <main className="row-3 col-2 w-full h-full">
         <PianoRoll/>

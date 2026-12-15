@@ -57,7 +57,7 @@ export function VariationsPanel() {
     .map((name) => ({ key: name, value: name }));
 
   return (
-    <div className="flex flex-col gap-2 p-2 min-w-40
+    <div className="flex flex-col gap-2 p-2
       [&_label,&_select,&_button,&_input]:block
       [&_select,&_button,&_input]:w-full
       "
