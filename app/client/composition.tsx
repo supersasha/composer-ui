@@ -195,7 +195,7 @@ function StepChange(props: StepChangeProps) {
             : `Stop ${instances[change.instance].name}`
         }
       </div>
-      <CloseButton onClick={() => removeChange(stepIdx, changeIdx)}/>
+      <CloseButton className="ml-auto" onClick={() => removeChange(stepIdx, changeIdx)}/>
     </div>
   );
 }
