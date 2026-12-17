@@ -121,14 +121,16 @@ function VariationDisplay(props: VariationDisplayProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id}>Bars:</label>
-      <IntegerInput
-        id={id}
-        min={1}
-        max={32}
-        dflt={bars}
-        onChange={(val) => setBars(instanceId, variation, val)}
-      />
+      <div>
+        <label htmlFor={id}>Bars:</label>
+        <IntegerInput
+          id={id}
+          min={1}
+          max={32}
+          dflt={bars}
+          onChange={(val) => setBars(instanceId, variation, val)}
+        />
+      </div>
       <div>
         <button onClick={handleClick}>Remove</button>
       </div>
