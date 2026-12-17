@@ -174,7 +174,7 @@ export type NoteProps = {
 export function Note(props: NoteProps) {
   return (
     <div
-      className="absolute h-full bg-green-700 border border-dotted border-green-50"
+      className="absolute h-full bg-[#749f73] border border-dotted border-green-50"
       style={props}
     />
   );

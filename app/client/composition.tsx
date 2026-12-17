@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CloseButton } from './close-button';
 import { CompositionChange, usePianoRollStore, Variation } from './piano-roll-store';
 import { useComposerStore } from './state';
+import { cn } from './utils';
 
 function finalInstVar(
   rolls: Record<string, Record<string, Variation>>,
@@ -85,7 +86,7 @@ function CompositionStep(props: CompositionStepProps) {
             </div>
 
           </div>
-          <div className="grid gap-2 px-4">
+          <div className="grid gap-2 px-4 w-full">
             {
               step.changes.map((_, chIdx) =>
                 <StepChange stepIdx={idx} changeIdx={chIdx} key={chIdx}/>
@@ -188,14 +189,28 @@ function StepChange(props: StepChangeProps) {
   const removeChange = usePianoRollStore((state) => state.removeCompositionStepChange);
   return (
     <div className="grid grid-cols-[auto_auto] gap-2 items-center bg-[#cdc] px-2">
-      <div>
-        {
-          change.type === 'play'
-            ? `Play ${instances[change.instance].name} | ${change.variation}`
-            : `Stop ${instances[change.instance].name}`
-        }
-      </div>
+      <StepChangeContent
+        mode={change.type}
+        instName={instances[change.instance].name}
+        variation={change.type === 'play' ? change.variation : ''}
+      />
       <CloseButton className="ml-auto" onClick={() => removeChange(stepIdx, changeIdx)}/>
+    </div>
+  );
+}
+
+type StepChangeContentProps = {
+  mode: 'play' | 'stop';
+  instName: string;
+  variation: string;
+};
+
+function StepChangeContent(props: StepChangeContentProps) {
+  const { mode, instName, variation } = props;
+  return (
+    <div className='text-xs flex gap-1 flex-wrap'>
+      <div className={cn('bg-green-200', { 'bg-red-400': mode === 'stop'})}>{instName}</div>
+      { variation ? <div>{variation}</div> : null }
     </div>
   );
 }

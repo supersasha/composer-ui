@@ -40,7 +40,7 @@ export function AccordionItem(props: PropsWithChildren<AccordionItemProps>) {
 
   return (
     <div>
-      <div className="cursor-pointer bg-[#456] text-white text-center" onClick={handleClick}>{caption}</div>
+      <div className="cursor-pointer bg-[#456] p-2 text-white text-center" onClick={handleClick}>{caption}</div>
       { selectedItem === caption &&
         <div className="mt-2">
           {children}
