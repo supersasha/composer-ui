@@ -1,6 +1,7 @@
 import { PointerEvent, useState } from 'react';
 import { usePianoRollStore } from './piano-roll-store';
 import { NoteTrackOps } from './note-track-ops';
+import { scales } from './scales';
 
 export type KeyProps = {
   midiKey: number;
@@ -87,6 +88,7 @@ export function NoteTrack(props: KeyProps) {
   const setTrack = usePianoRollStore((state) => state.setTrack);
   const [start, setStart] = useState<number>();
   const [end, setEnd] = useState<number>();
+  const view = usePianoRollStore((state) => state.view);
 
   if (!activeInstanceId || !activeVariation) {
     return null;
@@ -97,6 +99,22 @@ export function NoteTrack(props: KeyProps) {
   if (midiKey === 60) {
     style.backgroundColor = '#feeecc80';
   }
+  if (view && view.baseNote !== -1 && view.scale) {
+    const scale = scales.find((s) => s.name === view.scale);
+    if (scale) {
+      let found = false;
+      for (const st of scale.semitones) {
+        if ((st + view.baseNote) % 12 === midiKey % 12) {
+          found = true;
+          break;
+        }
+      }
+      if (found) {
+        style.backgroundColor = '#e4f0dc80';
+      }
+    }
+  }
+
   function handlePointerDown(e: PointerEvent<HTMLDivElement>) {
     e.currentTarget.setPointerCapture(e.pointerId);
     const rect = e.currentTarget.getBoundingClientRect();
@@ -107,6 +125,7 @@ export function NoteTrack(props: KeyProps) {
       setStart(start);
     }
   }
+
   function handlePointerMove(e: PointerEvent<HTMLDivElement>) {
     if (start === undefined) {
       return;
@@ -120,6 +139,7 @@ export function NoteTrack(props: KeyProps) {
       setEnd(note.start + note.len);
     }
   }
+
   function handlePointerUp(e: PointerEvent<HTMLDivElement>) {
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
@@ -139,6 +159,7 @@ export function NoteTrack(props: KeyProps) {
       setTrack(activeInstanceId, activeVariation, midiKey, newTrack);
     }
   }
+
   return (
     <div
       className="relative h-6 [border-bottom:1px_solid_#ddd]"

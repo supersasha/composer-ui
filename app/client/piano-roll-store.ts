@@ -38,6 +38,11 @@ export type Composition = {
   steps: CompositionStep[];
 }
 
+export type View = {
+  scale: string;
+  baseNote: number;
+}
+
 export type State = {
   settings: Settings;
   activeInstanceId: string;
@@ -46,6 +51,9 @@ export type State = {
   // instanceId -> variation -> PianoRoll
   rolls: Record<string, Record<string, Variation>>;
   composition: Composition;
+
+  view?: View;
+  activePanel?: string;
 };
 
 export type Actions = {
@@ -56,6 +64,7 @@ export type Actions = {
   removeInstance(instanceId: string): void;
   setActiveInstanceId(instanceId: string): void;
   setActiveVariation(variation: string): void;
+  setActivePanel(item?: string): void;
 
   addCompositionStep(idx: number): void;
   removeCompositionStep(idx: number): void;
@@ -65,7 +74,17 @@ export type Actions = {
 
   setTempo(tempo: number): void;
   zoom(inc: number): void;
+
+  setViewScale(scale: string): void;
+  setViewBaseNote(note: number): void;
 };
+
+export function defaultView(): View {
+  return {
+    baseNote: -1,
+    scale: ''
+  };
+}
 
 export const usePianoRollStore = create<State & Actions>()(
   mutative(
@@ -80,8 +99,7 @@ export const usePianoRollStore = create<State & Actions>()(
       },
 
       // TODO: remove all inside rolls
-      rolls: {
-      },
+      rolls: {},
 
       composition: {
         steps: []
@@ -189,6 +207,27 @@ export const usePianoRollStore = create<State & Actions>()(
             state.settings.snapSubdivision /= 2;
             state.settings.pixelsPerBeat /= 2;
           }
+        }),
+
+      setViewScale: (scale) =>
+        set((state) => {
+          if (!state.view) {
+            state.view = defaultView();
+          }
+          state.view.scale = scale;
+        }),
+
+      setViewBaseNote: (note) =>
+        set((state) => {
+          if (!state.view) {
+            state.view = defaultView();
+          }
+          state.view.baseNote = note;
+        }),
+
+      setActivePanel: (item) =>
+        set((state) => {
+          state.activePanel = item;
         }),
     })
   )

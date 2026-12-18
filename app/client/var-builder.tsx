@@ -9,6 +9,7 @@ import { VariationsPanel } from './var-panel';
 import { useComposerStore } from './state';
 import { usePianoRollStore } from './piano-roll-store';
 import { Accordion, AccordionItem } from './accordion';
+import { PianoViewPanel } from './piano-view-panel';
 
 export function VariationsBuilder() {
   const [comps, setComps] = useState<string[] | null>(null);
@@ -83,12 +84,15 @@ export function VariationsBuilder() {
           ></LoadSaveDialog>}
       </header>
       <aside className="row-3 col-1 bg-[#e5d0a8] min-w-40">
-        <Accordion>
-          <AccordionItem caption='Create variations'>
+        <Accordion
+          selectedItem={pianoRoll.activePanel}
+          onItemChanged={pianoRoll.setActivePanel}
+        >
+          <AccordionItem item='variations' caption='Variations'>
             <VariationsPanel/>
           </AccordionItem>
-          <AccordionItem caption='Item2'>
-            Content of item2
+          <AccordionItem item='piano-view' caption='Piano View'>
+            <PianoViewPanel/>
           </AccordionItem>
         </Accordion>
       </aside>

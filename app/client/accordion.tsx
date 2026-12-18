@@ -1,20 +1,24 @@
-import { createContext, PropsWithChildren, ReactElement, useContext, useState } from 'react';
+import { createContext, PropsWithChildren, ReactElement, useContext } from 'react';
 
 type AccordionCtxType = {
-  selectedItem: string;
-  setSelectedItem: (caption: string) => void;
+  selectedItem?: string;
+  setSelectedItem: (item?: string) => void;
 }
 const AccordionCtx = createContext<AccordionCtxType | null>(null);
 
 type AccordionProps = {
+  selectedItem?: string;
+  onItemChanged: (item?: string) => void;
   children?: ReactElement<AccordionItemProps>[];
 }
 
 export function Accordion(props: AccordionProps) {
-  const { children } = props;
-  const [selectedItem, setSelectedItem] = useState('');
+  const { children, selectedItem, onItemChanged } = props;
+
+  console.log('Accordion selItem:', selectedItem);
+
   return (
-    <AccordionCtx.Provider value={{ selectedItem, setSelectedItem}}>
+    <AccordionCtx.Provider value={{ selectedItem, setSelectedItem: onItemChanged}}>
       <div className="grid gap-0.5">
         {children}
       </div>
@@ -23,26 +27,31 @@ export function Accordion(props: AccordionProps) {
 }
 
 type AccordionItemProps = {
+  item: string;
   caption: string;
 }
 
 export function AccordionItem(props: PropsWithChildren<AccordionItemProps>) {
-  const { caption, children } = props;
+  const { caption, item, children } = props;
   const { selectedItem, setSelectedItem } = useContext(AccordionCtx)!;
 
   function handleClick() {
-    if (caption === selectedItem) {
-      setSelectedItem('');
+    if (item === selectedItem) {
+      console.log('click1');
+      setSelectedItem(undefined);
     } else {
-      setSelectedItem(caption);
+      console.log('click2');
+      setSelectedItem(item);
     }
   }
 
+  console.log('selectedItem:', selectedItem);
+  console.log('item:', item);
   return (
     <div>
       <div className="cursor-pointer bg-[#456] p-2 text-white text-center" onClick={handleClick}>{caption}</div>
-      { selectedItem === caption &&
-        <div className="mt-2">
+      { selectedItem === item &&
+        <div>
           {children}
         </div>
       }
